@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080807">
+  <meta name="description" content="Learn how blockchain and digital assets work with ALTERRA Digital.">
+  <meta name="robots" content="index,follow">
+  <title>ALTERRA Digital - Learn Digital Assets with Clarity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  color-scheme:dark;
+  --bg:#080807;
+  --surface:#12120f;
+  --gold:#c8a96b;
+  --gold-bright:#ead5a5;
+  --white:#f2eee5;
+  --muted:#aaa394;
+  --muted2:#777267;
+  --line:rgba(200,169,107,.22);
+  --line-strong:rgba(200,169,107,.43);
+  --radius:20px;
+  --max:1200px
+}
+
+    * {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:92px
+}
+body {
+  margin:0;
+  min-width:320px;
+  background:var(--bg);
+  color:var(--white);
+  font:16px/1.6 'DM Sans',system-ui,sans-serif;
+  background-image:radial-gradient(ellipse at 50% -18%,rgba(200,169,107,.09),transparent 42%)
+}
+
+    h1,h2,h3,h4,strong,.brand {
+  font-family:'Manrope',system-ui,sans-serif
+}
+h1,h2,h3,h4 {
+  color:var(--white);
+  line-height:1.12;
+  letter-spacing:-.045em;
+  margin-top:0
+}
+p {
+  color:var(--muted)
+}
+a {
+  color:var(--gold-bright);
+  text-decoration:none
+}
+a:hover {
+  color:#fff0c8
+}
+button,input {
+  font:inherit
+}
+button {
+  cursor:pointer
+}
+button:focus-visible,a:focus-visible,input:focus-visible {
+  outline:2px solid var(--gold-bright);
+  outline-offset:3px
+}
+.container {
+  width:min(var(--max),calc(100% - 48px));
+  margin-inline:auto
+}
+.eyebrow,.micro-label {
+  color:var(--gold);
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase
+}
+.gold-text {
+  color:var(--gold-bright)
+}
+.section {
+  padding:92px 0;
+  border-top:1px solid rgba(200,169,107,.14)
+}
+.section-head {
+  max-width:760px;
+  margin-bottom:34px
+}
+.section-head h2 {
+  margin:12px 0 13px;
+  font-size:clamp(2rem,4.3vw,3.35rem)
+}
+.section-head>p {
+  max-width:680px;
+  margin-bottom:0;
+  font-size:.96rem
+}
+.surface-card {
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:linear-gradient(145deg,rgba(27,25,18,.96),rgba(15,15,12,.98));
+  box-shadow:0 12px 40px rgba(0,0,0,.12)
+}
+
+    .site-nav {
+  position:sticky;
+  top:0;
+  z-index:100;
+  min-height:72px;
+  display:flex;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  background:rgba(8,8,7,.92);
+  backdrop-filter:blur(18px)
+}
+.nav-inner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px
+}
+.brand {
+  display:inline-flex;
+  align-items:baseline;
+  gap:7px;
+  color:var(--white);
+  font-size:.91rem;
+  font-weight:800;
+  letter-spacing:.16em;
+  white-space:nowrap
+}
+.brand span {
+  color:var(--gold);
+  font-weight:600;
+  letter-spacing:.04em
+}
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:clamp(12px,1.7vw,23px);
+  list-style:none;
+  margin:0;
+  padding:0
+}
+.nav-links a {
+  color:#c9c3b6;
+  font-size:.74rem
+}
+.nav-links a:hover {
+  color:var(--gold-bright)
+}
+.nav-actions {
+  display:flex;
+  align-items:center;
+  gap:12px
+}
+.xp-chip,.tag {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  border:1px solid var(--line);
+  border-radius:99px;
+  padding:7px 11px;
+  color:var(--gold-bright);
+  font-size:.72rem;
+  white-space:nowrap
+}
+.menu-toggle {
+  display:none;
+  width:42px;
+  height:42px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  color:var(--white);
+  background:transparent
+}
+
+    .btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:46px;
+  padding:12px 19px;
+  border:1px solid transparent;
+  border-radius:99px;
+  font-size:.82rem;
+  font-weight:700;
+  line-height:1.2;
+  text-decoration:none;
+  transition:transform .2s,box-shadow .2s,border-color .2s,background .2s
+}
+.btn:hover {
+  transform:translateY(-2px)
+}
+.btn-gold {
+  color:#17130c;
+  background:linear-gradient(135deg,#f0dfb7,#b78d4b);
+  box-shadow:0 8px 24px rgba(200,169,107,.13)
+}
+.btn-gold:hover {
+  color:#17130c;
+  box-shadow:0 12px 30px rgba(200,169,107,.23)
+}
+.btn-ghost {
+  color:var(--white);
+  background:rgba(255,255,255,.025);
+  border-color:var(--line-strong)
+}
+.btn-ghost:hover {
+  border-color:var(--gold);
+  background:rgba(200,169,107,.07)
+}
+.btn-small {
+  min-height:38px;
+  padding:9px 14px;
+  font-size:.74rem
+}
+
+    .hero {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:620px;
+  padding:82px 0 74px;
+  display:flex;
+  align-items:center
+}
+.hero:before {
+  content:'';
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:radial-gradient(ellipse at 78% 38%,rgba(185,139,63,.14),transparent 34%),linear-gradient(90deg,#080807 0%,rgba(8,8,7,.96) 34%,rgba(8,8,7,.68) 68%,#080807 100%)
+}
+.hero-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.02fr) minmax(360px,.98fr);
+  gap:clamp(36px,6vw,84px);
+  align-items:center
+}
+.hero-copy {
+  max-width:650px
+}
+.hero h1 {
+  max-width:690px;
+  margin:19px 0 22px;
+  font-size:clamp(3rem,6.15vw,5.45rem);
+  line-height:.99;
+  letter-spacing:-.072em
+}
+.hero h1 em {
+  color:var(--gold-bright);
+  font-style:normal
+}
+.hero-copy>p {
+  max-width:570px;
+  font-size:1.02rem;
+  line-height:1.8
+}
+.hero-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:28px 0 22px
+}
+.hero-proof {
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  color:#9b9588;
+  font-size:.7rem
+}
+.hero-proof span:before {
+  content:'✦';
+  color:var(--gold);
+  margin-right:7px
+}
+.hero-stage {
+  position:relative;
+  min-height:420px;
+  display:grid;
+  place-items:center
+}
+.orbital-scene {
+  position:absolute;
+  width:min(100%,430px);
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  pointer-events:none
+}
+.orbital-scene:before,.orbital-scene:after {
+  content:'';
+  position:absolute;
+  border:1px solid rgba(211,174,103,.26);
+  border-radius:50%;
+  transform:rotate(-24deg) scaleY(.43);
+  width:93%;
+  height:93%
+}
+.orbital-scene:after {
+  width:76%;
+  height:112%;
+  transform:rotate(58deg) scaleY(.44);
+  border-color:rgba(211,174,103,.16)
+}
+.orbit {
+  position:absolute;
+  width:106%;
+  height:38%;
+  border:1px solid rgba(211,174,103,.23);
+  border-radius:50%;
+  transform:rotate(28deg)
+}
+.orbit.two {
+  width:84%;
+  height:108%;
+  transform:rotate(-42deg);
+  border-color:rgba(211,174,103,.15)
+}
+.orbit.three {
+  width:114%;
+  height:48%;
+  transform:rotate(-67deg);
+  border-color:rgba(211,174,103,.12)
+}
+.core {
+  position:relative;
+  width:42%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle at 32% 26%,#fff1c9 0%,#dcb979 9%,#9a7138 28%,#3d2b16 57%,#0c0a07 76%);
+  box-shadow:inset -18px -21px 38px rgba(0,0,0,.72),inset 9px 8px 22px rgba(255,231,174,.42),0 0 130px rgba(200,169,107,.14)
+}
+.hero-quiz {
+  position:relative;
+  z-index:2;
+  width:min(100%,440px);
+  margin-left:auto;
+  padding:25px;
+  border:1px solid rgba(219,183,112,.46);
+  border-radius:24px;
+  background:linear-gradient(145deg,rgba(24,22,16,.96),rgba(11,11,9,.98));
+  box-shadow:0 24px 90px rgba(0,0,0,.56),0 0 65px rgba(200,169,107,.08)
+}
+.hero-quiz h2 {
+  margin:11px 0 8px;
+  font-size:1.38rem;
+  line-height:1.3
+}
+.hero-quiz .subcopy {
+  margin:0 0 18px;
+  font-size:.79rem
+}
+.hero-quiz-top,.hero-quiz-footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px
+}
+.hero-answers,.quiz-answers,.scenario-options {
+  display:grid;
+  gap:9px
+}
+.choice-btn {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  width:100%;
+  padding:11px 12px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;
+  background:rgba(255,255,255,.025);
+  color:#e7e0d2;
+  text-align:left;
+  font-size:.77rem;
+  line-height:1.45;
+  transition:.18s
+}
+.choice-btn:hover:not(:disabled),.choice-btn.selected {
+  border-color:var(--gold);
+  background:rgba(200,169,107,.1)
+}
+.choice-btn.correct {
+  border-color:rgba(169,196,155,.65);
+  background:rgba(169,196,155,.09)
+}
+.choice-btn.incorrect {
+  border-color:rgba(214,155,142,.65);
+  background:rgba(214,155,142,.07)
+}
+.choice-btn:disabled {
+  cursor:default;
+  opacity:1
+}
+.choice-letter {
+  display:grid;
+  place-items:center;
+  flex:0 0 23px;
+  width:23px;
+  height:23px;
+  border:1px solid rgba(200,169,107,.32);
+  border-radius:50%;
+  color:var(--gold-bright);
+  font-size:.65rem
+}
+.hero-feedback {
+  min-height:53px;
+  margin:13px 0 12px;
+  color:var(--muted);
+  font-size:.75rem;
+  line-height:1.55
+}
+.hero-feedback strong {
+  color:var(--gold-bright)
+}
+.hero-quiz-footer small {
+  color:var(--muted2);
+  font-size:.65rem
+}
+
+    .value-strip {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  margin-top:-3px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  background:var(--line)
+}
+.value-item {
+  padding:22px 24px;
+  background:#0d0d0b
+}
+.value-item strong {
+  display:block;
+  margin-bottom:4px;
+  color:var(--gold-bright);
+  font-size:.9rem
+}
+.value-item span {
+  color:var(--muted);
+  font-size:.75rem
+}
+
+    .section-head p.story-copy {
+  max-width:740px;
+  color:#fff;
+  font-family:'Times New Roman',Times,serif;
+  font-size:clamp(1.2rem,2.5vw,1.45rem);
+  font-style:italic;
+  font-weight:400;
+  line-height:1.55;
+  letter-spacing:.01em;
+  white-space:pre-line
+}
+.story-cta {
+  margin-top:22px
+}
+
+    .journey-panel {
+  display:grid;
+  grid-template-columns:.78fr 1.22fr;
+  gap:25px;
+  align-items:center;
+  padding:25px;
+  margin-bottom:24px
+}
+.xp-summary {
+  display:flex;
+  align-items:center;
+  gap:17px
+}
+.xp-medallion {
+  display:grid;
+  place-items:center;
+  width:66px;
+  height:66px;
+  flex:0 0 66px;
+  border:1px solid var(--line-strong);
+  border-radius:50%;
+  color:var(--gold-bright);
+  font:1.2rem Manrope,sans-serif;
+  background:radial-gradient(circle,rgba(200,169,107,.17),rgba(200,169,107,.02))
+}
+.xp-summary h3 {
+  margin:0 0 4px;
+  font-size:1.08rem
+}
+.xp-summary p {
+  margin:0;
+  font-size:.74rem
+}
+.progress-info {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  color:var(--muted);
+  font-size:.68rem;
+  margin-bottom:9px
+}
+.progress-track {
+  height:7px;
+  overflow:hidden;
+  border-radius:99px;
+  background:rgba(255,255,255,.08)
+}
+.progress-fill {
+  height:100%;
+  width:0;
+  border-radius:inherit;
+  background:linear-gradient(90deg,#94713d,#f0dcae);
+  transition:width .35s
+}
+.progress-foot {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:14px
+}
+.progress-foot small {
+  color:var(--muted2);
+  font-size:.67rem
+}
+.module-grid,.glossary-grid,.insight-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px
+}
+.module-card {
+  display:flex;
+  flex-direction:column;
+  min-height:235px;
+  padding:23px
+}
+.module-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px
+}
+.module-number {
+  color:var(--gold);
+  font-size:.67rem;
+  font-weight:700;
+  letter-spacing:.13em
+}
+.module-icon {
+  display:grid;
+  place-items:center;
+  width:43px;
+  height:43px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  color:var(--gold-bright);
+  background:rgba(200,169,107,.07)
+}
+.module-card h3 {
+  margin:17px 0 9px;
+  font-size:1.13rem
+}
+.module-card p {
+  margin:0 0 18px;
+  font-size:.77rem;
+  line-height:1.65
+}
+.module-bottom {
+  margin-top:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px
+}
+.module-bottom small {
+  color:var(--muted2);
+  font-size:.65rem
+}
+
+    .quiz-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);
+  gap:18px
+}
+.quiz-main,.side-note,.lab-card,.about-card {
+  padding:26px
+}
+.quiz-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px
+}
+.quiz-heading h3 {
+  margin:0;
+  font-size:1.2rem
+}
+.quiz-question {
+  margin:22px 0 18px;
+  font:700 clamp(1.25rem,2.5vw,1.7rem)/1.3 Manrope,sans-serif
+}
+.quiz-feedback,.scenario-result {
+  min-height:48px;
+  margin:15px 0;
+  color:var(--muted);
+  font-size:.8rem
+}
+.quiz-sidebar {
+  display:flex;
+  flex-direction:column;
+  gap:15px
+}
+.side-note h3 {
+  margin:10px 0;
+  font-size:1.05rem
+}
+.side-note p,.side-note li {
+  font-size:.77rem
+}
+.side-note ul {
+  padding-left:18px;
+  color:var(--muted)
+}
+.lab-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:17px
+}
+.lab-card h3 {
+  margin:10px 0;
+  font-size:1.2rem
+}
+.lab-card>p {
+  font-size:.8rem
+}
+.field {
+  margin:18px 0
+}
+.field label {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:9px;
+  color:#d7cfbf;
+  font-size:.77rem
+}
+.field input[type=number],.search-input {
+  width:100%;
+  min-height:46px;
+  padding:10px 13px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  color:var(--white);
+  background:#090908
+}
+input[type=range] {
+  width:100%;
+  accent-color:var(--gold)
+}
+.result-panel {
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:radial-gradient(circle at 88% 5%,rgba(200,169,107,.13),transparent 48%),#11110e
+}
+.result-number {
+  display:block;
+  margin:8px 0 5px;
+  color:var(--gold-bright);
+  font:700 clamp(2rem,4vw,2.8rem)/1.1 Manrope,sans-serif
+}
+.result-detail {
+  margin:0;
+  font-size:.76rem
+}
+.glossary-tools {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  max-width:640px;
+  margin-bottom:22px
+}
+.glossary-count {
+  color:var(--muted2);
+  font-size:.72rem
+}
+.term-card {
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(25,23,17,.92),rgba(13,13,11,.96))
+}
+.term-card h3 {
+  margin:0 0 8px;
+  color:var(--gold-bright);
+  font-size:1rem
+}
+.term-card p {
+  margin:0;
+  font-size:.76rem;
+  line-height:1.65
+}
+.insight-card {
+  padding:24px;
+  min-height:220px;
+  display:flex;
+  flex-direction:column
+}
+.insight-card h3 {
+  margin:13px 0 9px;
+  font-size:1.05rem
+}
+.insight-card p {
+  flex:1;
+  margin-bottom:14px;
+  font-size:.76rem
+}
+.text-link {
+  color:var(--gold-bright);
+  font-size:.75rem;
+  font-weight:700
+}
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px
+}
+.about-card h3 {
+  margin:10px 0;
+  font-size:1.1rem
+}
+.about-card p,.about-card li {
+  font-size:.78rem
+}
+.about-card ul {
+  padding-left:18px;
+  color:var(--muted)
+}
+.source-list {
+  display:grid;
+  gap:11px;
+  margin-top:15px
+}
+.source-list a {
+  font-size:.75rem
+}
+.disclaimer {
+  padding:20px 22px;
+  border-left:2px solid var(--gold);
+  border-radius:0 12px 12px 0;
+  background:rgba(200,169,107,.045);
+  color:#b7b0a2;
+  font-size:.75rem;
+  line-height:1.7
+}
+
+    /* Free video course signup */
+    .course-signup {
+  padding:92px 0;
+  border-top:1px solid var(--line);
+  scroll-margin-top:92px
+}
+.course-signup-card {
+  max-width:760px;
+  margin:0 auto;
+  padding:clamp(25px,5vw,48px);
+  text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,rgba(200,169,107,.13),transparent 65%),linear-gradient(145deg,rgba(27,25,18,.97),rgba(15,15,12,.99))
+}
+.course-signup-card h2 {
+  margin:13px 0;
+  font-size:clamp(2rem,4.5vw,3rem)
+}
+.course-signup-card>p {
+  max-width:510px;
+  margin:0 auto;
+  font-size:.9rem;
+  line-height:1.7
+}
+.course-form {
+  max-width:580px;
+  margin:28px auto 0;
+  text-align:left
+}
+.course-form label {
+  display:block;
+  margin-bottom:9px;
+  color:#d7cfbf;
+  font-size:.77rem;
+  font-weight:600
+}
+.course-form-row {
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:10px
+}
+.course-email {
+  width:100%;
+  min-width:0;
+  min-height:48px;
+  padding:12px 16px;
+  border:1px solid var(--line-strong);
+  border-radius:99px;
+  outline:none;
+  color:var(--white);
+  background:#090908;
+  font:inherit;
+  font-size:.85rem
+}
+.course-email:focus {
+  border-color:var(--gold-bright);
+  box-shadow:0 0 0 3px rgba(200,169,107,.1)
+}
+.course-email::placeholder {
+  color:var(--muted2)
+}
+.course-consent {
+  display:flex!important;
+  align-items:flex-start;
+  gap:9px;
+  margin-top:16px;
+  color:var(--muted)!important;
+  font-size:.7rem!important;
+  font-weight:400!important;
+  line-height:1.5
+}
+.course-consent input {
+  flex:0 0 auto;
+  margin-top:3px;
+  accent-color:var(--gold)
+}
+.course-privacy {
+  margin:14px 0 0!important;
+  color:var(--muted2)!important;
+  font-size:.67rem!important;
+  line-height:1.5!important
+}
+
+    footer {
+  padding:28px 0 42px;
+  border-top:1px solid var(--line)
+}
+.footer-inner {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:25px
+}
+.footer-copy {
+  color:#8f897d;
+  font-size:.71rem
+}
+.footer-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px
+}
+.footer-links a {
+  color:#b9b1a2;
+  font-size:.71rem
+}
+.footer-note {
+  max-width:720px;
+  margin-top:12px;
+  color:#777266;
+  font-size:.66rem
+}
+.toast {
+  position:fixed;
+  z-index:200;
+  right:20px;
+  bottom:20px;
+  max-width:min(360px,calc(100vw - 40px));
+  padding:13px 17px;
+  border:1px solid var(--line-strong);
+  border-radius:13px;
+  color:var(--gold-bright);
+  background:#17150f;
+  box-shadow:0 24px 70px rgba(0,0,0,.38);
+  font-size:.77rem;
+  opacity:0;
+  transform:translateY(12px);
+  pointer-events:none;
+  transition:opacity .22s,transform .22s
+}
+.toast.show {
+  opacity:1;
+  transform:none
+}
+
+    @media(max-width:1050px) {
+  .nav-links {
+    gap:12px
+  }
+  .nav-links a {
+    font-size:.69rem
+  }
+  .hero {
+    min-height:unset;
+    padding:76px 0 68px
+  }
+  .hero-grid {
+    grid-template-columns:1fr;
+    gap:26px
+  }
+  .hero-copy {
+    max-width:760px
+  }
+  .hero-stage {
+    min-height:400px
+  }
+  .hero-quiz {
+    margin:0 auto
+  }
+  .module-grid {
+    grid-template-columns:repeat(2,1fr)
+  }
+  .quiz-layout {
+    grid-template-columns:1fr
+  }
+}
+
+    @media(max-width:760px) {
+  .container {
+    width:min(var(--max),calc(100% - 34px))
+  }
+  .site-nav {
+    min-height:64px
+  }
+  .menu-toggle {
+    display:inline-grid;
+    place-items:center
+  }
+  .nav-links {
+    display:none;
+    position:fixed;
+    top:64px;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:99;
+    padding:24px 22px;
+    background:rgba(8,8,7,.98);
+    flex-direction:column;
+    align-items:stretch;
+    gap:0
+  }
+  .nav-links.open {
+    display:flex
+  }
+  .nav-links li {
+    border-bottom:1px solid rgba(255,255,255,.08)
+  }
+  .nav-links a {
+    display:block;
+    padding:17px 4px;
+    font-size:.95rem
+  }
+  .nav-actions {
+    margin-left:auto
+  }
+  .xp-chip {
+    padding:6px 9px;
+    font-size:.66rem
+  }
+  .hero {
+    padding:42px 0 46px
+  }
+  .hero h1 {
+    font-size:clamp(2.55rem,10.5vw,4rem)
+  }
+  .hero-copy>p {
+    font-size:.91rem;
+    line-height:1.65
+  }
+  .hero-stage {
+    min-height:370px
+  }
+  .section {
+    padding:70px 0
+  }
+  .value-strip {
+    grid-template-columns:1fr
+  }
+  .value-item {
+    padding:17px 20px
+  }
+  .journey-panel {
+    grid-template-columns:1fr;
+    padding:21px;
+    gap:20px
+  }
+  .module-grid,.lab-grid,.insight-grid,.about-grid,.glossary-grid {
+    grid-template-columns:1fr
+  }
+  .module-card {
+    min-height:220px
+  }
+  .footer-inner {
+    flex-direction:column
+  }
+  .course-signup {
+    padding:70px 0
+  }
+  .course-form-row {
+    grid-template-columns:1fr
+  }
+  .course-form-row .btn {
+    width:100%
+  }
+}
+
+    @media(max-width:430px) {
+  .brand {
+    font-size:.79rem;
+    letter-spacing:.12em
+  }
+  .hero-actions {
+    flex-direction:column;
+    align-items:stretch
+  }
+  .hero-actions .btn {
+    width:100%
+  }
+  .hero-quiz {
+    padding:18px
+  }
+  .hero-quiz-footer {
+    align-items:flex-start;
+    flex-direction:column
+  }
+  .quiz-heading {
+    align-items:flex-start;
+    flex-direction:column
+  }
+  .glossary-tools {
+    align-items:stretch;
+    flex-direction:column
+  }
+  .progress-foot {
+    align-items:flex-start;
+    flex-direction:column
+  }
+}
+
+    @media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important
+  }
+}
+
+
+    .quiz-intro-grid  {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 12px;
+   margin: 20px 0;
+}
+
+    .quiz-mode  {
+   padding: 17px;
+   border: 1px solid var(--line);
+   border-radius: 14px;
+   background: rgba(255,255,255,.02);
+}
+
+    .quiz-mode h4  {
+   margin: 0 0 6px;
+   font-size: 1rem;
+}
+
+    .quiz-mode p  {
+   min-height: 42px;
+   margin: 0 0 13px;
+   font-size: .73rem;
+}
+
+    .quiz-progress  {
+   margin: 17px 0 0;
+}
+
+    .quiz-progress .progress-track  {
+   height: 5px;
+}
+
+    .result-score  {
+   color: var(--gold-bright);
+   font: 800 clamp(2.6rem,7vw,4rem)/1 Manrope,sans-serif;
+   letter-spacing: -.07em;
+}
+
+    .risk-note  {
+   margin-top: 16px;
+   padding-left: 13px;
+   border-left: 2px solid var(--gold);
+   color: var(--muted);
+   font-size: .7rem;
+   line-height: 1.6;
+}
+
+    .scenario-message  {
+   margin: 18px 0;
+   padding: 17px;
+   border: 1px solid rgba(214,155,142,.28);
+   border-radius: 13px;
+   background: rgba(214,155,142,.045);
+}
+
+    .scenario-message .sender  {
+   display: flex;
+   justify-content: space-between;
+   gap: 12px;
+   margin-bottom: 10px;
+   color: #d6cfc0;
+   font-size: .69rem;
+}
+
+    .scenario-message p  {
+   margin: 0;
+   color: #ded6c8;
+   font-size: .82rem;
+   line-height: 1.65;
+}
+
+    .lab-footnote  {
+   margin-top: 14px;
+   color: var(--muted-2);
+   font-size: .68rem;
+}
+
+    .modal-inner  {
+   padding: clamp(22px,4vw,36px);
+   overflow: auto;
+   max-height: min(86vh,850px);
+}
+
+    .modal-top  {
+   display: flex;
+   justify-content: space-between;
+   align-items: flex-start;
+   gap: 20px;
+}
+
+    .modal-close  {
+   flex: 0 0 38px;
+   width: 38px;
+   height: 38px;
+   border: 1px solid var(--line);
+   border-radius: 50%;
+   background: transparent;
+   color: var(--white);
+   font-size: 1.1rem;
+}
+
+    .modal-inner h2  {
+   margin: 10px 0 12px;
+   font-size: clamp(1.6rem,4vw,2.2rem);
+}
+
+    .modal-inner h3  {
+   margin: 23px 0 9px;
+   font-size: 1rem;
+   letter-spacing: -.02em;
+}
+
+    .modal-inner p, .modal-inner li  {
+   color: var(--muted);
+   font-size: .84rem;
+   line-height: 1.75;
+}
+
+    .modal-inner ul  {
+   padding-left: 20px;
+}
+
+    .takeaway  {
+   margin: 20px 0;
+   padding: 16px 18px;
+   border: 1px solid var(--line);
+   border-radius: 13px;
+   background: rgba(200,169,107,.055);
+}
+
+    .takeaway strong  {
+   display: block;
+   margin-bottom: 5px;
+   color: var(--gold-bright);
+   font-size: .75rem;
+}
+
+    .takeaway p  {
+   margin: 0;
+   font-size: .78rem;
+}
+
+    .lesson-check  {
+   margin-top: 23px;
+   padding-top: 20px;
+   border-top: 1px solid rgba(255,255,255,.1);
+}
+
+    .lesson-check h3  {
+   margin-top: 0;
+}
+
+    .modal-actions  {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 10px;
+   margin-top: 17px;
+}
+
+    .modal-feedback  {
+   min-height: 40px;
+   margin-top: 11px;
+   color: var(--muted);
+   font-size: .76rem;
+}
+
+    @media (max-width:760px)  {
+      .quiz-intro-grid  {
+     grid-template-columns: 1fr;
+  }
+      .course-form-row  {
+     grid-template-columns: 1fr;
+  }
+      .course-form-row .btn  {
+     width: 100%;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" style="position:absolute;left:12px;top:-60px;z-index:1000;padding:10px 14px;border-radius:8px;background:var(--gold-bright);color:#17130c">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation"><div class="container nav-inner">
+    <a class="brand" href="#home" aria-label="ALTERRA Digital home">ALTERRA <span>Digital</span></a>
+    <ul class="nav-links" id="navLinks"><li><a href="#academy">Academy</a></li><li><a href="#challenges">Knowledge Test</a></li><li><a href="#simulator">Simulator</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#insights">Insights</a></li><li><a href="#about">About</a></li></ul>
+    <div class="nav-actions"><div class="xp-chip"><span>✦</span><span><strong id="navXp">0</strong> XP</span></div><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button></div>
+  </div></nav>
+
+  <main id="main">
+    <section class="hero" id="home"><div class="container hero-grid">
+      <div class="hero-copy"><div class="eyebrow">Digital assets · Learn with clarity</div><h1>We Built a $7M+ Empire in 12 Months. <em>Most Investors Will Never Catch Up.</em></h1><p>While everyone else settles for "safe" 7% returns, here’s the exact playbook we used to scale to $7M+ in one year - and how to get in before the next move.</p><div class="hero-actions"><a class="btn btn-gold" href="#academy">See Our Strategy <span aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="#challenges">Check Your Level</a></div><div class="hero-proof"><span>First break down is 60 seconds</span><span>6-part playbook · under 30 minutes</span><span>No account required</span></div></div>
+      <div class="hero-stage" aria-label="Interactive digital asset knowledge question"><div class="orbital-scene" aria-hidden="true"><div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div><div class="core"></div></div><div class="hero-quiz surface-card" id="firstChallenge"><div class="hero-quiz-top"><span class="micro-label">Start with one question</span><span class="tag">About 1 minute</span></div><h2>Which combination can influence the market value of a digital asset?</h2><p class="subcopy">Choose one answer. Your explanation appears immediately - no second step required.</p><div class="hero-answers" id="heroAnswers"><button class="choice-btn" type="button" data-choice="0"><span class="choice-letter">A</span><span>The technology and utility behind it</span></button><button class="choice-btn" type="button" data-choice="1"><span class="choice-letter">B</span><span>Supply, demand and market liquidity</span></button><button class="choice-btn" type="button" data-choice="2"><span class="choice-letter">C</span><span>Trust, adoption and market expectations</span></button><button class="choice-btn" type="button" data-choice="3"><span class="choice-letter">D</span><span>All of these factors can play a role</span></button></div><div class="hero-feedback" id="heroFeedback" aria-live="polite">Select an answer to reveal the first insight.</div><div class="hero-quiz-footer"><small id="heroReward">Choose an answer to earn learning XP.</small><button class="btn btn-gold btn-small" id="heroContinue" type="button" hidden>Continue to Academy ↗</button></div></div></div>
+    </div></section>
+
+    <div class="container"><div class="value-strip"><div class="value-item"><strong>Master The System</strong><span>Learn how digital assets, liquidity, and real markets work behind the scenes.</span></div><div class="value-item"><strong>Test Your Decisions</strong><span>Work through security, custody and market scenarios.</span></div><div class="value-item"><strong>Build a Real Edge</strong><span>Complete lessons, test your understanding and track your progress.</span></div></div></div>
+
+    <section class="section" id="academy"><div class="container">
+      <div class="section-head"><div class="eyebrow">From ZERO to $7m+</div><h2>How I Started With Nothing - <span class="gold-text">And Built a Multi-Million Empire.</span></h2>
+        <p class="story-copy">I didn’t start with connections, inside access, or a safety net. My first stretch in digital assets was brutal - I took bad trades, trusted the wrong voices, and lost money making the exact mistakes almost every beginner makes. Watching traditional investors settle for slow, single-digit returns while real opportunities moved right past them only pushed me harder.
+Everything changed the day I stopped guessing and built a strict, repeatable system around liquidity, risk, and timing. Over the next twelve months, that system turned hard lessons into a $7M+ empire. Watch the educational video below defore you dive in. And six-part walkthrough of how I did it - every move, every rule, and every turning point laid out in order.</p>
+        <a class="btn btn-gold story-cta" href="#free-course">Get Your Free Video <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="journey-panel surface-card" id="progress"><div class="xp-summary"><div class="xp-medallion" id="xpMedallion">0</div><div><div class="micro-label">Your learning XP</div><h3 id="xpLevel">Curious Explorer</h3><p id="xpStatus">Start a lesson or knowledge challenge to build your progress.</p></div></div><div><div class="progress-info"><span>Learning route progress</span><strong id="completedCount">0 of 6 lessons completed</strong></div><div class="progress-track"><div class="progress-fill" id="routeProgressFill" style="width:0%"></div></div><div class="progress-foot"><small id="nextLessonText">Next module: Digital Asset Foundations</small><button class="btn btn-ghost btn-small" id="resetProgress" type="button">Reset progress</button></div></div></div>
+      <div class="module-grid" id="moduleGrid">
+        <article class="module-card surface-card" data-module="foundations"><div class="module-top"><span class="module-number">MODULE 01 · OPEN</span><span class="module-icon">◈</span></div><h3>Digital Asset Foundations</h3><p>Understand distributed ledgers, Bitcoin, Ethereum, blocks, consensus and smart contracts.</p><div class="module-bottom"><small>Approx. 3–4 min</small><button class="btn btn-ghost btn-small module-open" data-title="Digital Asset Foundations" data-body="A blockchain is a form of distributed ledger. Transactions are grouped into blocks and linked using cryptographic techniques. Bitcoin is a peer-to-peer network, while Ethereum supports smart contracts and decentralised applications. A smart contract is software deployed to a blockchain; its code and dependencies can still introduce risks.">Explore module ↗</button></div></article>
+        <article class="module-card surface-card" data-module="security"><div class="module-top"><span class="module-number">MODULE 02 · OPEN</span><span class="module-icon">⌑</span></div><h3>Wallets & Security</h3><p>Explore private keys, self-custody, third-party custody, recovery and common scam patterns.</p><div class="module-bottom"><small>Approx. 4–5 min</small><button class="btn btn-ghost btn-small module-open" data-title="Wallets & Security" data-body="A wallet manages credentials used to interact with a blockchain. A public address can be shared; a private key and recovery phrase must remain secret. Self-custody places key security and recovery responsibilities on the user. Third-party custody relies on a provider. Never disclose a recovery phrase to someone who contacts you.">Explore module ↗</button></div></article>
+        <article class="module-card surface-card" data-module="assets"><div class="module-top"><span class="module-number">MODULE 03 · OPEN</span><span class="module-icon">◉</span></div><h3>Understanding Asset Types</h3><p>Compare cryptocurrencies, tokens, stablecoins, NFTs, utility tokens and tokenomics.</p><div class="module-bottom"><small>Approx. 3–4 min</small><button class="btn btn-ghost btn-small module-open" data-title="Understanding Asset Types" data-body="Digital assets include native coins, tokens, stablecoins and NFTs. A token's label does not establish value, quality, rights or safety. Stablecoins aim to maintain a reference value, but their designs and risks vary. NFT ownership does not automatically transfer copyright; rights depend on the relevant terms and law.">Explore module ↗</button></div></article>
+        <article class="module-card surface-card" data-module="markets"><div class="module-top"><span class="module-number">MODULE 04 · OPEN</span><span class="module-icon">⌁</span></div><h3>Markets & Risk</h3><p>Explore volatility, liquidity, market structure, leverage, uncertainty and risk management.</p><div class="module-bottom"><small>Approx. 4–5 min</small><button class="btn btn-ghost btn-small module-open" data-title="Markets & Risk" data-body="Digital asset markets can be affected by liquidity, market structure, leverage, sentiment, technology and regulation. Volatility describes price variation over time. Market depth reflects buy and sell interest at different prices. Leverage can magnify gains and losses and may create liquidation risk.">Explore module ↗</button></div></article>
+        <article class="module-card surface-card" data-module="defi"><div class="module-top"><span class="module-number">MODULE 05 · OPEN</span><span class="module-icon">⟡</span></div><h3>DeFi & On-chain Discovery</h3><p>Learn about decentralised finance, protocols, transactions, explorers and on-chain data.</p><div class="module-bottom"><small>Approx. 4–5 min</small><button class="btn btn-ghost btn-small module-open" data-title="DeFi & On-chain Discovery" data-body="DeFi describes financial applications built using blockchain infrastructure and smart contracts. A block explorer can display public network data such as transactions, addresses, blocks and fees. On-chain data can improve transparency about certain events, but interpretation requires context and independent verification.">Explore module ↗</button></div></article>
+        <article class="module-card surface-card" data-module="regulation"><div class="module-top"><span class="module-number">MODULE 06 · OPEN</span><span class="module-icon">⌘</span></div><h3>Regulation & Responsible Participation</h3><p>Understand the Australian context, consumer information, research habits and responsible participation.</p><div class="module-bottom"><small>Approx. 4–5 min</small><button class="btn btn-ghost btn-small module-open" data-title="Regulation & Responsible Participation" data-body="Digital asset regulation depends on the product, service, activity, legal structure and jurisdiction. In Australia, consult current official information from Moneysmart and ASIC. Check who operates a service, what rights are offered, how assets are held and whether claims can be independently verified.">Explore module ↗</button></div></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="challenges">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Knowledge test</div>
+          <h2>Test what you know. <span class="gold-text">Learn from every answer.</span></h2>
+          <p>Choose a short or extended test covering blockchain, wallets, digital assets, security and market mechanics. Each answer includes an explanation to help you understand the reasoning.</p>
+        </div>
+        <div class="quiz-layout reveal">
+          <div class="quiz-main surface-card" id="quizPanel">
+            <div id="quizIntro">
+              <div class="quiz-heading">
+                <div>
+                  <div class="micro-label">Choose your challenge</div>
+                  <h3>Crypto Knowledge Test</h3>
+                </div>
+                <span class="tag">Earn learning XP</span>
+              </div>
+              <p style="margin:13px 0 0;font-size:.82rem">Questions are selected from a varied topic bank. You can practise again, but each question awards XP only once in this browser.</p>
+              <div class="quiz-intro-grid">
+                <div class="quiz-mode">
+                  <div class="micro-label">Quick test</div>
+                  <h4>10 questions</h4>
+                  <p>A focused check of the essential concepts. Usually takes 3–5 minutes.</p>
+                  <button class="btn btn-gold btn-small start-quiz" data-count="10" type="button">Start 10-question test</button>
+                </div>
+                <div class="quiz-mode">
+                  <div class="micro-label">Extended test</div>
+                  <h4>20 questions</h4>
+                  <p>A broader review across all the main learning topics. Usually takes 6–10 minutes.</p>
+                  <button class="btn btn-ghost btn-small start-quiz" data-count="20" type="button">Start 20-question test</button>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <p style="margin:15px 0 0;font-size:.72rem">Learning XP rewards participation and are not a measure of professional competence or financial knowledge certification.</p>
+            </div>
+            <div id="quizStage" hidden>
+              <div class="quiz-heading">
+                <div>
+                  <div class="micro-label">Interactive knowledge check</div>
+                  <h3 id="quizQuestionCount">Question 1 of 10</h3>
+                </div>
+                <span class="tag" id="quizRewardTag">Up to 100 XP</span>
+              </div>
+              <div class="quiz-progress">
+                <div class="progress-info"><span>Test progress</span><strong id="quizProgressText">0%</strong></div>
+                <div class="progress-track"><div class="progress-fill" id="quizProgressFill"></div></div>
+              </div>
+              <div class="quiz-question" id="quizQuestion">Question</div>
+              <div class="quiz-answers" id="quizAnswers"></div>
+              <div class="quiz-feedback" id="quizFeedback" aria-live="polite">Choose one answer to reveal the explanation.</div>
+              <button class="btn btn-gold btn-small" id="quizNext" type="button" disabled>Check answer</button>
+            </div>
+            <div id="quizResult" hidden>
+              <div class="micro-label">Your result</div>
+              <h3 style="font-size:1.6rem;margin:10px 0 16px">Knowledge test completed</h3>
+              <div class="result-score" id="quizScore">0/10</div>
+              <p id="quizResultText" style="margin:12px 0 18px"></p>
+              <div class="modal-actions">
+                <a class="btn btn-gold btn-small" href="#academy">Continue learning ↗</a>
+                <button class="btn btn-ghost btn-small" id="quizAgain" type="button">Try another test</button>
+                <button class="btn btn-ghost btn-small" id="shareResult" type="button">Share your result</button>
+              </div>
+            </div>
+          </div>
+          <aside class="quiz-sidebar">
+            <div class="side-note surface-card">
+              <div class="micro-label">A learning-first approach</div>
+              <h3>Clarity before confidence.</h3>
+              <p>Digital asset systems involve technical, operational, regulatory and market risks. Understanding those layers matters more than memorising terms.</p>
+              <div class="divider"></div>
+              <ul>
+                <li>Every answer includes an explanation.</li>
+                <li>Incorrect answers are part of learning.</li>
+                <li>Repeat tests to strengthen understanding.</li>
+              </ul>
+            </div>
+            <div class="side-note surface-card">
+              <div class="micro-label">Your progress</div>
+              <h3>Keep building your knowledge.</h3>
+              <p>Your learning XP and completed modules are saved in this browser. No account is required, and your progress does not sync between devices.</p>
+              <a class="text-link" href="#progress">View learning progress ↗</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="simulator">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Scenario lab</div>
+          <h2>Explore decisions. <span class="gold-text">Understand consequences.</span></h2>
+          <p>Work through practical situations and simple models to practise careful thinking. These activities explain concepts; they do not provide market predictions or personal recommendations.</p>
+        </div>
+        <div class="lab-grid reveal">
+          <article class="lab-card surface-card">
+            <div class="micro-label">01 · Security scenario</div>
+            <h3>Would you trust this message?</h3>
+            <p>An unexpected message claims your wallet will be suspended unless you verify your recovery phrase.</p>
+            <div class="scenario-message">
+              <div class="sender"><strong>Account Support</strong><span>Direct message · Unverified</span></div>
+              <p>“Your wallet will be suspended in 30 minutes. Verify your recovery phrase using this link to keep your assets safe.”</p>
+            </div>
+            <div class="scenario-options" id="securityOptions">
+              <button class="choice-btn" type="button" data-security="0"><span class="choice-letter">A</span><span>Open the link and enter the recovery phrase before the deadline.</span></button>
+              <button class="choice-btn" type="button" data-security="1"><span class="choice-letter">B</span><span>Do not interact. Verify independently through a trusted official channel.</span></button>
+              <button class="choice-btn" type="button" data-security="2"><span class="choice-letter">C</span><span>Reply and ask the sender to prove they work for support.</span></button>
+            </div>
+            <div class="scenario-result" id="securityResult" aria-live="polite">Choose the response you consider safest.</div>
+          </article>
+          <article class="lab-card surface-card">
+            <div class="micro-label">02 · Market mechanics</div>
+            <h3>What does a market move mean?</h3>
+            <p>Adjust a hypothetical percentage change and observe the arithmetic effect on a sample amount.</p>
+            <div class="field">
+              <label for="sampleAmount">Illustrative starting amount <strong>AUD</strong></label>
+              <input id="sampleAmount" type="number" min="0" max="100000000" step="500" value="10000" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="marketMove">Hypothetical market movement <strong id="marketMoveLabel">−20%</strong></label>
+              <input id="marketMove" type="range" min="-80" max="80" step="1" value="-20">
+            </div>
+            <div class="result-panel">
+              <div class="micro-label">Illustrative value after movement</div>
+              <output class="result-number" id="sampleOutcome">A$8,000</output>
+              <p class="result-detail" id="sampleChange">A hypothetical decrease of A$2,000.</p>
+            </div>
+            <div class="risk-note">This is percentage arithmetic only. It does not represent a real asset, forecast, probability or investment recommendation.</div>
+          </article>
+          <article class="lab-card surface-card">
+            <div class="micro-label">03 · Wallet decision</div>
+            <h3>Where does control sit?</h3>
+            <p>Compare two custody arrangements and the responsibilities that come with each one.</p>
+            <div class="scenario-options" id="walletOptions">
+              <button class="choice-btn" type="button" data-wallet="self"><span class="choice-letter">A</span><span>Self-custody: you manage the wallet credentials and recovery process.</span></button>
+              <button class="choice-btn" type="button" data-wallet="provider"><span class="choice-letter">B</span><span>Third-party custody: a provider manages key infrastructure on your behalf.</span></button>
+            </div>
+            <div class="scenario-result" id="walletResult" aria-live="polite">Choose an arrangement to reveal the different responsibilities.</div>
+          </article>
+          <article class="lab-card surface-card">
+            <div class="micro-label">04 · Liquidity lens</div>
+            <h3>Why can liquidity matter?</h3>
+            <p>Imagine two markets with the same quoted price but different depth. Select the environment where a larger order is more likely to move the price.</p>
+            <div class="scenario-options" id="liquidityOptions">
+              <button class="choice-btn" type="button" data-liquidity="deep"><span class="choice-letter">A</span><span>A deeper market with more buy and sell interest near the quoted price.</span></button>
+              <button class="choice-btn" type="button" data-liquidity="thin"><span class="choice-letter">B</span><span>A thin market with fewer orders available near the quoted price.</span></button>
+            </div>
+            <div class="scenario-result" id="liquidityResult" aria-live="polite">Choose the market environment most sensitive to a larger order.</div>
+          </article>
+        </div>
+        <p class="lab-footnote reveal">XP is awarded once per activity in this browser. The scenarios are educational and do not describe a specific provider or live market.</p>
+      </div>
+    </section>
+
+    <section class="section" id="glossary"><div class="container"><div class="section-head"><div class="eyebrow">Digital asset glossary</div><h2>Understand the language <span class="gold-text">behind the technology.</span></h2><p>Search clear explanations of common blockchain and digital asset terms.</p></div><div class="glossary-tools"><input class="search-input" id="glossarySearch" type="search" placeholder="Search terms, e.g. blockchain, wallet, DeFi..." aria-label="Search glossary terms"><span class="glossary-count" id="glossaryCount">18 terms</span></div><div class="glossary-grid" id="glossaryGrid">
+      <article class="term-card" data-term="blockchain distributed ledger"><h3>Blockchain</h3><p>A type of distributed ledger that records data in linked blocks according to network rules.</p></article><article class="term-card" data-term="bitcoin btc"><h3>Bitcoin (BTC)</h3><p>A peer-to-peer digital currency system with bitcoin as its native asset.</p></article><article class="term-card" data-term="ethereum smart contracts"><h3>Ethereum</h3><p>A programmable blockchain network that supports smart contracts and decentralised applications.</p></article><article class="term-card" data-term="smart contract software"><h3>Smart contract</h3><p>Software deployed on a blockchain that executes programmed logic when conditions are met.</p></article><article class="term-card" data-term="wallet private key"><h3>Crypto wallet</h3><p>A tool for managing keys and information used to interact with digital assets.</p></article><article class="term-card" data-term="private key secret"><h3>Private key</h3><p>Secret cryptographic information used to authorise certain actions. It should never be shared.</p></article><article class="term-card" data-term="recovery phrase seed phrase"><h3>Recovery phrase</h3><p>A sequence of words that can restore wallet access. Anyone who obtains it may gain control of associated assets.</p></article><article class="term-card" data-term="token asset"><h3>Token</h3><p>A digital asset commonly issued through a smart contract on an existing blockchain network.</p></article><article class="term-card" data-term="stablecoin peg"><h3>Stablecoin</h3><p>A digital asset designed to maintain a value relative to a reference, though risks vary.</p></article><article class="term-card" data-term="defi decentralised finance"><h3>DeFi</h3><p>Blockchain-based applications that support financial activities through protocols and smart contracts.</p></article><article class="term-card" data-term="liquidity market depth"><h3>Liquidity</h3><p>The ability to buy or sell an asset without causing a substantial change in its price.</p></article><article class="term-card" data-term="volatility price risk"><h3>Volatility</h3><p>The degree to which an asset's price varies over time.</p></article>
+    </div><div class="empty-state" id="glossaryEmpty" hidden style="padding:25px;border:1px dashed var(--line-strong);border-radius:15px;color:var(--muted);text-align:center">No matching terms found. Try another search.</div></div></section>
+
+    <section class="section" id="insights"><div class="container"><div class="section-head"><div class="eyebrow">Further discovery</div><h2>Better questions lead to <span class="gold-text">better understanding.</span></h2><p>Explore practical research prompts and continue learning beyond the core modules.</p></div><div class="insight-grid"><article class="insight-card surface-card"><div class="micro-label">Security & custody</div><h3>Could you spot a request that should never be trusted?</h3><p>Learn why recovery phrases and private keys should remain secret, and why urgency is a common social-engineering tactic.</p><a class="text-link" href="#simulator">Try the security scenario ↗</a></article><article class="insight-card surface-card"><div class="micro-label">Market literacy</div><h3>Why is a quoted price not the whole story?</h3><p>Explore the relationship between liquidity, order depth, volatility and the price impact of a transaction.</p><a class="text-link" href="#simulator">Explore market mechanics ↗</a></article><article class="insight-card surface-card"><div class="micro-label">Research habits</div><h3>What should you check before believing a claim?</h3><p>Review the source, evidence, incentives, assumptions, date and information that may be missing.</p><a class="text-link" href="#academy">Explore the learning route ↗</a></article></div></div></section>
+
+    <section class="section" id="about"><div class="container"><div class="section-head"><div class="eyebrow">About ALTERRA Digital</div><h2>Education first. <span class="gold-text">Always.</span></h2><p>ALTERRA Digital helps people build a clearer understanding of digital assets through structured lessons, knowledge checks and practical scenarios. The focus is on explaining how systems work and encouraging thoughtful, risk-aware research.</p></div><div class="about-grid"><article class="about-card surface-card"><div class="micro-label">Our approach</div><h3>Understand the mechanics, not just the terminology.</h3><p>Learning combines concise explanations, knowledge checks and practical scenarios. Materials distinguish established concepts from uncertain market outcomes.</p><ul><li>No promises of financial returns.</li><li>No personalised investment recommendations.</li><li>No requirement to create an account.</li><li>Learning progress is saved locally in your browser.</li></ul></article><article class="about-card surface-card"><div class="micro-label">Independent further reading</div><h3>Use primary and public-interest sources.</h3><p>Explore these resources alongside the ALTERRA learning material.</p><div class="source-list"><a href="https://moneysmart.gov.au/complex-investment-products/crypto-assets" target="_blank" rel="noopener noreferrer">Australian Government Moneysmart - Crypto assets ↗</a><a href="https://asic.gov.au/" target="_blank" rel="noopener noreferrer">Australian Securities and Investments Commission (ASIC) ↗</a><a href="https://bitcoin.org/en/how-it-works" target="_blank" rel="noopener noreferrer">Bitcoin.org - How Bitcoin works ↗</a><a href="https://ethereum.org/en/developers/docs/" target="_blank" rel="noopener noreferrer">Ethereum.org - Developer documentation ↗</a></div></article></div><div class="disclaimer" style="margin-top:18px"><strong style="color:var(--gold-bright)">Important information.</strong> Digital assets are high risk and can be extremely volatile. You may lose some or all of the amount committed. ALTERRA Digital provides general educational information only. It is not personal financial advice, legal advice, tax advice, a recommendation to buy or sell any asset, or a guarantee of outcomes. Consider your circumstances and obtain independent professional advice where appropriate.</div><div class="about-grid" style="margin-top:18px"><article class="about-card surface-card"><div class="micro-label">Privacy and learning progress</div><h3>Your progress stays in this browser.</h3><p>This page uses browser storage to remember learning progress. When the course signup form is connected to an email platform, submitted email addresses will be processed by that provider under its own privacy policy.</p></article><article class="about-card surface-card"><div class="micro-label">Terms of use</div><h3>Learn, explore and verify.</h3><p>Content is provided for general educational purposes and may not cover every feature, risk or change in a digital asset system. Do not rely on a simulation as a description of live market conditions.</p></article></div></div></section>
+
+<!-- Free Video Signup: placed at the end of main content, before footer -->
+<section class="course-signup" id="free-course" aria-labelledby="free-course-title">
+  <div class="container">
+    <div class="course-signup-card surface-card">
+      <div class="eyebrow">Exclusive learning opportunity</div>
+
+      <h2 id="free-course-title">
+        Get Your <span class="gold-text">Free Video</span>
+      </h2>
+
+      <p>
+        Enter your email address to get access to your free video and discover the six essential steps behind the strategy.
+      </p>
+
+      <div class="course-form" id="courseSignupForm">
+        <label for="courseEmail">Your email address</label>
+
+        <div class="course-form-row">
+          <input
+            class="course-email"
+            type="email"
+            id="courseEmail"
+            name="email"
+            placeholder="Enter your email address"
+            autocomplete="email"
+          >
+
+          <button class="btn btn-gold" type="button">
+            Get Your Free Video 
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        <label class="course-consent">
+          <input type="checkbox" name="email_consent" value="yes">
+          <span>I agree to receive the free video course by email.</span>
+        </label>
+
+        <p class="course-privacy">
+          Your email address will be used to deliver the course through the email service connected to this form. You can unsubscribe from marketing emails at any time, subject to the provider's setup.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer><div class="container footer-inner"><div><a class="brand" href="#home">ALTERRA <span>Digital</span></a><div class="footer-copy" style="margin-top:10px">© <span id="year"></span> ALTERRA Digital · Educational content only</div><div class="footer-note">An educational resource about digital assets. Not financial advice. Digital assets involve significant risk.</div></div><div class="footer-links"><a href="#about">Important information</a><a href="#about">Privacy</a><a href="#about">Terms</a><a href="#academy">Academy</a><a href="#challenges">Knowledge Test</a></div></div></footer>
+  <dialog id="lessonDialog" aria-labelledby="lessonTitle">
+    <div class="modal-inner">
+      <div class="modal-top">
+        <div>
+          <div class="micro-label" id="lessonMeta">MODULE 01 · LEARNING NOTE</div>
+          <h2 id="lessonTitle">Digital Asset Foundations</h2>
+        </div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close lesson">×</button>
+      </div>
+      <div id="lessonContent"></div>
+      <div class="lesson-check">
+        <div class="micro-label">Check your understanding</div>
+        <h3 id="lessonQuestion">Question</h3>
+        <div class="quiz-answers" id="lessonOptions"></div>
+        <div class="modal-feedback" id="lessonFeedback" aria-live="polite">Choose an answer to check your understanding.</div>
+        <div class="modal-actions">
+          <button class="btn btn-gold btn-small" id="completeLesson" type="button" disabled>Complete lesson · Earn 8 XP</button>
+          <button class="btn btn-ghost btn-small" id="modalCloseSecondary" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      const STORAGE_KEY = 'alterra-digital-learning-v1';
+      const defaultState = {
+        xp: 0,
+        heroAnswered: false,
+        heroChoice: null,
+        completedLessons: [],
+        quizRewards: [],
+        scenarioRewards: [],
+        securityChoice: null,
+        walletChoice: null,
+        liquidityChoice: null,
+        lastModuleId: null
+      };
+
+      function loadSavedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          const saved = JSON.parse(raw);
+          return {
+            xp: Number.isFinite(saved.xp) ? Math.max(0, Math.min(100000, Math.floor(saved.xp))) : 0,
+            heroAnswered: Boolean(saved.heroAnswered),
+            heroChoice: Number.isInteger(saved.heroChoice) && saved.heroChoice >= 0 && saved.heroChoice <= 3 ? saved.heroChoice : null,
+            completedLessons: Array.isArray(saved.completedLessons) ? saved.completedLessons.filter((v) => typeof v === 'string') : [],
+            quizRewards: Array.isArray(saved.quizRewards) ? saved.quizRewards.filter((v) => typeof v === 'string') : [],
+            scenarioRewards: Array.isArray(saved.scenarioRewards) ? saved.scenarioRewards.filter((v) => typeof v === 'string') : [],
+            securityChoice: saved.securityChoice == null ? null : String(saved.securityChoice),
+            walletChoice: saved.walletChoice == null ? null : String(saved.walletChoice),
+            liquidityChoice: saved.liquidityChoice == null ? null : String(saved.liquidityChoice),
+            lastModuleId: typeof saved.lastModuleId === 'string' ? saved.lastModuleId : null
+          };
+        } catch (error) {
+          return { ...defaultState };
+        }
+      }
+
+      const saved = loadSavedState();
+      const state = {
+        ...saved,
+        completedLessons: new Set(saved.completedLessons),
+        quizRewards: new Set(saved.quizRewards),
+        scenarioRewards: new Set(saved.scenarioRewards),
+        currentLesson: null,
+        lessonCorrect: false,
+        lessonAnswered: false,
+        quizQuestions: [],
+        quizIndex: 0,
+        quizSelected: null,
+        quizAnswered: false,
+        quizScore: 0,
+        quizLength: 10,
+        toastTimer: null
+      };
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            xp: state.xp,
+            heroAnswered: state.heroAnswered,
+            heroChoice: state.heroChoice,
+            completedLessons: [...state.completedLessons],
+            quizRewards: [...state.quizRewards],
+            scenarioRewards: [...state.scenarioRewards],
+            securityChoice: state.securityChoice,
+            walletChoice: state.walletChoice,
+            liquidityChoice: state.liquidityChoice,
+            lastModuleId: state.lastModuleId
+          }));
+        } catch (error) {
+          // The page remains usable when browser storage is unavailable.
+        }
+      }
+
+      function showToast(message) {
+        const toast = $('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        window.clearTimeout(state.toastTimer);
+        state.toastTimer = window.setTimeout(() => toast.classList.remove('show'), 3200);
+      }
+
+      function pulseXP() {
+        const medallion = $('xpMedallion');
+        medallion.classList.remove('pulse');
+        void medallion.offsetWidth;
+        medallion.classList.add('pulse');
+        window.setTimeout(() => medallion.classList.remove('pulse'), 360);
+      }
+
+      const modules = [
+        {
+          id: 'foundations', number: 'MODULE 01', title: 'Digital Asset Foundations', duration: '3–4 min',
+          intro: 'A digital asset is represented and managed in digital form. Many crypto-assets use distributed networks and cryptographic tools, but the design and purpose of each system can differ considerably.',
+          sections: [
+            ['A shared ledger', 'A blockchain is one form of distributed ledger. Transactions are grouped into blocks and linked using cryptographic techniques. Participating network nodes follow a protocol to validate and share the ledger state. A blockchain is not simply a spreadsheet copied across computers: its rules determine who can propose updates, how updates are accepted and how the network handles disagreement.'],
+            ['Bitcoin and Ethereum', 'Bitcoin is a peer-to-peer network whose native asset is bitcoin (BTC). Ethereum is a programmable blockchain that supports smart contracts and applications. Their architectures, consensus mechanisms, fee models and purposes are different. “Crypto” is not one uniform technology or product category.'],
+            ['Smart contracts', 'A smart contract is software deployed to a blockchain. It can execute defined actions when its conditions are met. It does not automatically make an application safe, fair or legally enforceable; its code, dependencies and design can introduce risks.']
+          ],
+          takeaway: 'A blockchain is a system for coordinating and recording state changes under shared rules. Understanding the network design matters more than assuming every project works in the same way.',
+          question: 'Which statement best describes a blockchain?',
+          options: ['A shared ledger updated under the rules of a network', 'A central database controlled by every wallet owner', 'A guarantee that transactions can never involve risk'],
+          correct: 0,
+          explanation: 'A blockchain is a shared ledger maintained according to network rules. The exact validation and governance design differs by network.'
+        },
+        {
+          id: 'security', number: 'MODULE 02', title: 'Wallets & Security', duration: '4–5 min',
+          intro: 'A wallet is a tool for managing the credentials and information used to interact with a blockchain. In many systems, the assets are recorded on the network while the wallet manages the keys that can authorise transactions.',
+          sections: [
+            ['Public addresses and private keys', 'A public address can be shared to receive assets. A private key is secret information used to authorise actions. A recovery phrase can represent the underlying wallet keys. Anyone who obtains the secret credentials may be able to control the associated assets. Never disclose a recovery phrase to someone who contacts you.'],
+            ['Self-custody and third-party custody', 'With self-custody, the user takes responsibility for key security, backups and access. With third-party custody, a provider manages key infrastructure on the user’s behalf. That may change the operational responsibilities and introduces reliance on the provider, its controls and its continuity. Neither model removes every risk.'],
+            ['Common warning signs', 'Urgent threats, guaranteed returns, unsolicited support messages, requests to install remote-access tools and requests for recovery phrases are serious warning signs. Verify independently using a known official website or contact channel rather than a link in an unexpected message.']
+          ],
+          takeaway: 'A recovery phrase is not a password to share with support. Treat it as a secret that can grant control over the wallet.',
+          question: 'An unexpected message asks for your recovery phrase to “secure” your wallet. What should you do?',
+          options: ['Provide it if the message looks professional', 'Do not share it; verify independently through a trusted channel', 'Send only the first half of the phrase'],
+          correct: 1,
+          explanation: 'A legitimate support process should not require you to disclose your recovery phrase. Do not follow the message link or reply with secret credentials.'
+        },
+        {
+          id: 'assets', number: 'MODULE 03', title: 'Understanding Asset Types', duration: '3–4 min',
+          intro: 'Digital assets can serve different purposes. Labels such as coin, token, stablecoin and NFT describe broad designs, but labels alone do not establish value, quality, rights or safety.',
+          sections: [
+            ['Native coins and tokens', 'A native asset is associated with the operation of its own blockchain. A token is commonly issued through a smart contract or token standard on an existing network. Tokens can be designed for many purposes, including access, governance, payment or representing a claim. The rights attached to a token depend on its design and legal context.'],
+            ['Stablecoins', 'Stablecoins aim to maintain a value relative to a reference, often a currency. Their designs differ: some rely on reserves, some on other collateral arrangements and some use algorithmic mechanisms. “Stable” is an objective, not a guarantee. Important questions include redemption rights, reserve quality, governance, transparency and operational risk.'],
+            ['NFTs and tokenomics', 'A non-fungible token is distinguishable from other tokens under its contract design. Holding an NFT does not automatically transfer copyright or every right in the linked item. Tokenomics examines supply, distribution, incentives, utility and governance arrangements. These features can shape behaviour but do not guarantee demand or value.']
+          ],
+          takeaway: 'A token label is not enough. Understand what the asset represents, what rights it conveys and how its design works.',
+          question: 'Does owning an NFT automatically give you copyright in the associated artwork?',
+          options: ['Yes, always', 'Only if it is expensive', 'No. Rights depend on the relevant terms and legal arrangements'],
+          correct: 2,
+          explanation: 'Token ownership and intellectual property rights are distinct. The rights, if any, transferred to a holder depend on the applicable terms and law.'
+        },
+        {
+          id: 'markets', number: 'MODULE 04', title: 'Markets & Risk', duration: '4–5 min',
+          intro: 'Digital asset markets can be affected by liquidity, market structure, leverage, sentiment, technology, regulation and broader economic conditions. A displayed price is only one part of the picture.',
+          sections: [
+            ['Volatility', 'Volatility describes the degree of price variation over time. Digital asset prices can move sharply in either direction, and historical volatility does not tell you exactly what will happen next. A large percentage decline can have a significant effect on a portfolio and may be difficult to recover from.'],
+            ['Liquidity and market depth', 'Liquidity describes how readily an asset can be bought or sold without causing a large price change. Market depth reflects the buy and sell interest available at different prices. A thin market may be more sensitive to a larger order than a deeper market, even when the last traded price looks similar.'],
+            ['Risk frameworks', 'Consider market risk, liquidity risk, operational and custody risk, technology risk, counterparty risk, fraud and regulatory uncertainty. Leverage can magnify gains and losses and may create liquidation risk. A scenario model can help explain arithmetic, but it cannot forecast live market conditions.']
+          ],
+          takeaway: 'A quoted price does not tell you how easy it is to trade, how much risk is present or how a market could react to new information.',
+          question: 'All else being equal, which market is more likely to experience price impact from a large order?',
+          options: ['A thin market with limited depth near the quoted price', 'A deep market with substantial buy and sell interest', 'Both must have identical price impact'],
+          correct: 0,
+          explanation: 'With less available depth near the quoted price, a larger order may need to trade across more price levels, increasing price impact.'
+        },
+        {
+          id: 'defi', number: 'MODULE 05', title: 'DeFi & On-chain Discovery', duration: '4–5 min',
+          intro: 'Decentralised finance (DeFi) describes financial applications built using blockchain-based infrastructure and smart contracts. On-chain data can help people inspect activity, but visible data is not the same as a complete picture.',
+          sections: [
+            ['How DeFi applications work', 'DeFi protocols may support exchanges, lending, borrowing, stablecoin mechanisms and other financial functions. Users interact with smart contracts rather than relying solely on a traditional intermediary. This can create new forms of access and composability, while also introducing contract, governance, oracle, liquidity and integration risks.'],
+            ['Transactions and explorers', 'A block explorer can display public network information such as transaction hashes, addresses, blocks, fees and token transfers. An address is not necessarily a verified real-world identity. A transaction record can show that an on-chain event occurred, but it may not explain the full economic purpose or off-chain arrangements.'],
+            ['Reading on-chain data carefully', 'Check the network, block time, token contract, transaction status and the source of any labels or analytics. Be aware that dashboards may aggregate, interpret or omit data. A single metric rarely proves that a protocol is safe, widely adopted or economically sustainable.']
+          ],
+          takeaway: 'On-chain data improves transparency about certain network events, but interpretation still requires context and independent verification.',
+          question: 'What can a public block explorer usually help you inspect?',
+          options: ['Every user’s verified legal identity', 'Public transaction and block data on a supported network', 'Whether a project is guaranteed to be legitimate'],
+          correct: 1,
+          explanation: 'Explorers can display public network data. They do not generally prove a wallet owner’s legal identity or guarantee that a project is legitimate.'
+        },
+        {
+          id: 'regulation', number: 'MODULE 06', title: 'Regulation & Responsible Participation', duration: '4–5 min',
+          intro: 'Digital asset regulation can depend on the product, service, activity, legal structure and jurisdiction. In Australia, official guidance and the law may evolve as technology and policy develop.',
+          sections: [
+            ['Start with the activity', 'Different arrangements can raise different legal questions. Operating a platform, providing custody, issuing a product, offering financial services and publishing general education are not necessarily treated the same way. Do not assume that a technology label alone determines the applicable rules.'],
+            ['Use official Australian information', 'Australian Government Moneysmart provides consumer information about crypto-assets and their risks. ASIC publishes regulatory material and guidance relevant to financial products and services. For a specific situation, check current official material and seek qualified legal or regulatory advice.'],
+            ['Research responsibly', 'Check who operates a service, what rights are offered, how assets are held, what fees and withdrawal conditions apply, what risks are disclosed and whether claims can be independently verified. Be cautious with urgency, celebrity endorsements, guaranteed returns and claims that cannot be checked.']
+          ],
+          takeaway: 'Regulatory status depends on the facts and can change. Use current official information and qualified advice rather than relying on a marketing label.',
+          question: 'What is the most responsible way to understand the rules that may apply to a digital asset service in Australia?',
+          options: ['Assume every crypto service is regulated in the same way', 'Rely only on the service’s marketing page', 'Check current official guidance and obtain advice for the specific activity'],
+          correct: 2,
+          explanation: 'The regulatory treatment depends on the service and circumstances. Current official guidance and advice for the specific activity are the appropriate starting points.'
+        }
+      ];
+
+      const challengeQuestions = [
+        { id: 'ledger', q: 'What does a distributed ledger allow a network to do?', options: ['Maintain a shared record under agreed rules', 'Guarantee the market price of an asset', 'Remove the need for software or security'], correct: 0, why: 'A distributed ledger allows participating systems to maintain and update a shared record according to the network’s rules. It does not guarantee market outcomes.' },
+        { id: 'private-key', q: 'What is the main role of a private key?', options: ['Display a wallet balance publicly', 'Cryptographically authorise certain actions', 'Recover a password from an exchange'], correct: 1, why: 'A private key is secret cryptographic information used to authorise actions. It must be protected because someone with access may be able to control the associated assets.' },
+        { id: 'stablecoin', q: 'What is a stablecoin designed to do?', options: ['Always increase in value', 'Remove all counterparty risk', 'Aim to maintain a value relative to a reference'], correct: 2, why: 'Stablecoins aim to maintain a reference value, but the mechanism, backing, redemption arrangements and risks vary. The target is not a guarantee.' },
+        { id: 'liquidity', q: 'Why can a thin market be more sensitive to a large order?', options: ['There may be less order depth near the quoted price', 'The blockchain automatically changes the asset supply', 'Thin markets cannot have price movements'], correct: 0, why: 'With less available liquidity near the current price, an order may need to trade through more price levels and create greater price impact.' },
+        { id: 'smart-contract', q: 'What does a smart contract do?', options: ['Guarantees that a project is legally compliant', 'Executes programmed logic on a supported blockchain', 'Stores every user’s private keys in public'], correct: 1, why: 'A smart contract executes code according to its design. Code and external dependencies can still contain bugs, vulnerabilities or unintended behaviour.' },
+        { id: 'research', q: 'What is a careful way to assess a claim about a digital asset?', options: ['Trust it when it includes a chart', 'Assume it is true if shared widely', 'Check the source, evidence, incentives and missing context'], correct: 2, why: 'Good research checks primary sources, evidence, incentives, assumptions, dates and what has been left out. Popularity alone is not verification.' },
+        { id: 'seed-phrase', q: 'Why should a recovery phrase remain secret?', options: ['It can allow someone to restore and control a wallet', 'It is used only to calculate network fees', 'It is a public username'], correct: 0, why: 'A recovery phrase can restore access to wallet credentials. Anyone who obtains it may be able to control the associated assets.' },
+        { id: 'custody', q: 'What is a key responsibility in self-custody?', options: ['Relying entirely on an exchange help desk', 'Managing the security and recovery of wallet credentials', 'Publishing the recovery phrase for safekeeping'], correct: 1, why: 'Self-custody means the user takes responsibility for key security, backups and access. It offers control but also creates operational responsibilities.' },
+        { id: 'nft-rights', q: 'Does owning an NFT automatically transfer copyright in the associated artwork?', options: ['Yes, in every case', 'Only when it is purchased with cryptocurrency', 'No, intellectual property rights depend on relevant terms and law'], correct: 2, why: 'Token ownership and intellectual property rights are distinct. Rights, if any, depend on the applicable licence, terms and law.' },
+        { id: 'volatility', q: 'What does volatility describe?', options: ['How much a price varies over time', 'How quickly a wallet can be recovered', 'How many validators a network has'], correct: 0, why: 'Volatility describes the degree of price variation over time. It does not predict the direction of the next price movement.' },
+        { id: 'consensus', q: 'What is the purpose of a consensus mechanism?', options: ['To guarantee every token has a stable value', 'To help network participants agree on valid ledger updates', 'To prevent all software errors'], correct: 1, why: 'Consensus mechanisms coordinate agreement about the valid state of a network. They do not remove every technical or economic risk.' },
+        { id: 'network-fee', q: 'Why might a blockchain transaction require a network fee?', options: ['To insure the user against loss', 'To guarantee a favourable exchange rate', 'To pay for processing and network resources'], correct: 2, why: 'Network fees compensate for the use of network resources and transaction processing. Fee systems vary across networks.' },
+        { id: 'token', q: 'How is a token commonly created?', options: ['Through a smart contract or token standard on a network', 'By changing the market price of a coin', 'By publishing an image online'], correct: 0, why: 'Many tokens are issued using smart contracts and token standards on an existing blockchain. Their features and rights depend on their design.' },
+        { id: 'de-fi', q: 'What does DeFi generally refer to?', options: ['A government-backed deposit guarantee', 'Financial applications built with blockchain-based infrastructure', 'A type of hardware wallet'], correct: 1, why: 'DeFi refers broadly to financial applications using blockchain infrastructure and smart contracts. These systems may introduce contract, governance, liquidity and other risks.' },
+        { id: 'block-explorer', q: 'What can a public block explorer usually show?', options: ['Every wallet owner’s verified identity', 'A guarantee that a protocol is safe', 'Public transactions and block data on a supported network'], correct: 2, why: 'A block explorer can display public network data. It does not generally reveal verified legal identities or establish that a project is safe.' },
+        { id: 'market-depth', q: 'What does market depth help describe?', options: ['Buy and sell interest available at different prices', 'The number of words in a token contract', 'The legal status of every exchange'], correct: 0, why: 'Market depth shows the amount of buy and sell interest available at different price levels. It can help explain possible price impact.' },
+        { id: 'leverage', q: 'What can leverage do to gains and losses?', options: ['Remove market risk', 'Magnify both gains and losses', 'Guarantee that a position cannot be liquidated'], correct: 1, why: 'Leverage increases exposure relative to the amount committed. It can magnify gains and losses and may create liquidation risk.' },
+        { id: 'stablecoin-risk', q: 'Which is an important question when researching a stablecoin?', options: ['Whether its name contains the word stable', 'Whether it has a popular social media account', 'How its value mechanism, reserves and redemption arrangements work'], correct: 2, why: 'Research should examine the design, reserves or collateral, redemption arrangements, governance, transparency and operational risks.' },
+        { id: 'address', q: 'What does a public wallet address generally allow someone to do?', options: ['Send assets to a compatible address', 'Recover the holder’s private key', 'Reverse any transaction'], correct: 0, why: 'A public address can be shared to receive assets on a compatible network. It does not reveal the private key or provide a way to reverse transactions.' },
+        { id: 'regulation', q: 'What is a responsible way to research Australian rules for a digital asset service?', options: ['Assume all services are treated identically', 'Check current official guidance and consider advice for the specific activity', 'Rely only on promotional material'], correct: 1, why: 'Regulatory treatment depends on the service and circumstances. Consult current official material and seek qualified advice where appropriate.' }
+      ];
+
+      function updateProgress() {
+        $('navXp').textContent = state.xp;
+        $('xpMedallion').textContent = state.xp;
+        const completed = state.completedLessons.size;
+        const nextLesson = modules.find((module) => !state.completedLessons.has(module.id));
+        $('completedCount').textContent = `${completed} of 6 lessons completed`;
+        $('routeProgress').setAttribute('aria-valuenow', String(completed));
+        $('routeProgressFill').style.width = `${completed / modules.length * 100}%`;
+        if (!nextLesson) {
+          $('xpLevel').textContent = 'Digital Asset Explorer';
+          $('xpStatus').textContent = 'All six lessons are complete. Keep exploring and revisiting the knowledge tests.';
+          $('nextLessonText').textContent = 'All learning modules completed';
+          $('xpToNext').textContent = 'Learning route complete';
+        } else {
+          $('xpLevel').textContent = state.xp >= 34 ? 'Knowledge Navigator' : state.xp >= 10 ? 'Curious Researcher' : 'Curious Explorer';
+          $('xpStatus').textContent = completed ? `${completed} lesson${completed === 1 ? '' : 's'} completed. Choose the next topic or revisit any lesson.` : 'All six modules are open. Start anywhere and build your knowledge at your own pace.';
+          $('nextLessonText').textContent = `Next suggested lesson: ${nextLesson.title}`;
+          $('xpToNext').textContent = 'Available now';
+        }
+        modules.forEach((module) => {
+          const card = document.querySelector(`[data-module="${module.id}"]`);
+          if (!card) return;
+          const done = state.completedLessons.has(module.id);
+          card.classList.toggle('completed', done);
+          const label = card.querySelector('.module-number');
+          const button = card.querySelector('.module-open');
+          const small = card.querySelector('.module-bottom small');
+          if (label) label.textContent = `${module.number}${done ? ' · COMPLETE' : ' · OPEN'}`;
+          if (button) button.textContent = done ? 'Review module ↗' : 'Explore module ↗';
+          if (small) small.textContent = done ? 'Completed · Saved' : `Approx. ${module.duration}`;
+        });
+        const total = 1 + modules.length + challengeQuestions.length + 3;
+        const finished = (state.heroAnswered ? 1 : 0) + completed + state.quizRewards.size + state.scenarioRewards.size;
+        const percent = Math.min(100, Math.round(finished / total * 100));
+        $('globalProgressFill').style.width = `${percent}%`;
+        $('globalProgress').setAttribute('aria-valuenow', String(percent));
+      }
+
+      function awardXP(amount, reason) {
+        state.xp += amount;
+        saveState();
+        updateProgress();
+        const medallion = $('xpMedallion');
+        medallion.classList.remove('pulse');
+        void medallion.offsetWidth;
+        medallion.classList.add('pulse');
+        window.setTimeout(() => medallion.classList.remove('pulse'), 360);
+        showToast(`+${amount} XP · ${reason}`);
+      }
+
+      /* Mobile navigation */
+      const navLinks = $('navLinks');
+      const menuToggle = $('menuToggle');
+      menuToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        document.body.classList.toggle('menu-open', isOpen);
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+        menuToggle.textContent = isOpen ? '×' : '☰';
+      });
+      navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        document.body.classList.remove('menu-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+        menuToggle.textContent = '☰';
+      }));
+
+      /* Hero question */
+      function restoreHeroQuestion() {
+        if (!state.heroAnswered) return;
+        $('heroAnswers').querySelectorAll('button').forEach((button, index) => {
+          button.disabled = true;
+          if (index === state.heroChoice) button.classList.add('selected');
+          if (index === 3) button.classList.add('correct');
+          if (index === state.heroChoice && state.heroChoice !== 3) button.classList.add('incorrect');
+        });
+        const correct = state.heroChoice === 3;
+        $('heroFeedback').innerHTML = correct
+          ? '<strong>That’s right.</strong> Technology, utility, supply and demand, liquidity, trust, adoption and expectations can all influence how a market values a digital asset.'
+          : '<strong>Good first step.</strong> The best answer is “all of these factors”. Market value can reflect technology and utility, supply and demand, liquidity, trust, adoption and expectations.';
+        $('heroReward').textContent = 'Your first discovery is complete · Progress saved';
+        $('heroContinue').hidden = false;
+        $('heroContinue').disabled = false;
+      }
+      $('heroAnswers').querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
+        if (state.heroAnswered) return;
+        const choice = Number(button.dataset.choice);
+        if (!Number.isInteger(choice) || choice < 0 || choice > 3) return;
+        state.heroAnswered = true;
+        state.heroChoice = choice;
+        $('heroAnswers').querySelectorAll('button').forEach((item, index) => {
+          item.disabled = true;
+          if (index === 3) item.classList.add('correct');
+          if (index === choice && choice !== 3) item.classList.add('incorrect');
+        });
+        const correct = choice === 3;
+        $('heroFeedback').innerHTML = correct
+          ? '<strong>That’s right.</strong> Technology, utility, supply and demand, liquidity, trust, adoption and expectations can all influence how a market values a digital asset.'
+          : '<strong>Good first step.</strong> The best answer is “all of these factors”. Market value can reflect technology and utility, supply and demand, liquidity, trust, adoption and expectations.';
+        $('heroReward').textContent = correct ? '+10 XP earned · Your learning path is ready' : '+5 XP earned · Your learning path is ready';
+        $('heroContinue').hidden = false;
+        saveState();
+        awardXP(correct ? 10 : 5, 'First discovery completed');
+      }));
+      $('heroContinue').addEventListener('click', () => $('academy').scrollIntoView({ behavior: 'smooth' }));
+
+      /* Interactive lesson modules */
+      const lessonDialog = $('lessonDialog');
+      function openModule(moduleId) {
+        const module = modules.find((item) => item.id === moduleId);
+        if (!module) return;
+        state.currentLesson = module;
+        state.lastModuleId = module.id;
+        state.lessonAnswered = false;
+        state.lessonCorrect = false;
+        saveState();
+        const alreadyDone = state.completedLessons.has(module.id);
+        $('lessonMeta').textContent = `${module.number} · ${module.duration.toUpperCase()}`;
+        $('lessonTitle').textContent = module.title;
+        const content = $('lessonContent');
+        content.replaceChildren();
+        const intro = document.createElement('p');
+        intro.textContent = module.intro;
+        content.appendChild(intro);
+        module.sections.forEach(([heading, copy]) => {
+          const h3 = document.createElement('h3');
+          h3.textContent = heading;
+          const p = document.createElement('p');
+          p.textContent = copy;
+          content.append(h3, p);
+        });
+        const takeaway = document.createElement('div');
+        takeaway.className = 'takeaway';
+        const takeawayHeading = document.createElement('strong');
+        takeawayHeading.textContent = 'KEY TAKEAWAY';
+        const takeawayCopy = document.createElement('p');
+        takeawayCopy.textContent = module.takeaway;
+        takeaway.append(takeawayHeading, takeawayCopy);
+        content.appendChild(takeaway);
+        $('lessonQuestion').textContent = module.question;
+        $('lessonOptions').replaceChildren();
+        module.options.forEach((option, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'choice-btn';
+          const letter = document.createElement('span');
+          letter.className = 'choice-letter';
+          letter.textContent = String.fromCharCode(65 + index);
+          const label = document.createElement('span');
+          label.textContent = option;
+          button.append(letter, label);
+          button.addEventListener('click', () => {
+            if (state.lessonAnswered) return;
+            state.lessonAnswered = true;
+            const correct = index === module.correct;
+            state.lessonCorrect = correct;
+            $('lessonOptions').querySelectorAll('button').forEach((item, itemIndex) => {
+              item.disabled = true;
+              if (itemIndex === module.correct) item.classList.add('correct');
+              if (itemIndex === index && !correct) item.classList.add('incorrect');
+            });
+            $('lessonFeedback').textContent = `${correct ? 'Correct. ' : 'Not quite. '}${module.explanation}`;
+            $('completeLesson').disabled = alreadyDone;
+            $('completeLesson').textContent = alreadyDone ? 'Lesson already completed' : 'Complete lesson · Earn 8 XP';
+          });
+          $('lessonOptions').appendChild(button);
+        });
+        $('lessonFeedback').textContent = alreadyDone
+          ? 'You have completed this lesson. You can review the material and check your understanding again.'
+          : 'Choose an answer to check your understanding.';
+        $('completeLesson').disabled = true;
+        $('completeLesson').textContent = alreadyDone ? 'Lesson already completed' : 'Complete lesson · Earn 8 XP';
+        if (typeof lessonDialog.showModal === 'function') lessonDialog.showModal();
+        else lessonDialog.setAttribute('open', '');
+      }
+      document.querySelectorAll('.module-open').forEach((button) => button.addEventListener('click', () => {
+        const card = button.closest('.module-card');
+        openModule(card ? card.dataset.module : '');
+      }));
+      $('modalClose').addEventListener('click', () => lessonDialog.close());
+      $('modalCloseSecondary').addEventListener('click', () => lessonDialog.close());
+      lessonDialog.addEventListener('click', (event) => {
+        if (event.target === lessonDialog) lessonDialog.close();
+      });
+      $('completeLesson').addEventListener('click', () => {
+        const module = state.currentLesson;
+        if (!module || !state.lessonAnswered || state.completedLessons.has(module.id)) return;
+        state.completedLessons.add(module.id);
+        saveState();
+        awardXP(8, `${module.title} completed`);
+        $('completeLesson').textContent = 'Completed ✓';
+        $('completeLesson').disabled = true;
+        if (state.lessonCorrect) $('lessonFeedback').textContent += ' You also answered the knowledge check correctly.';
+      });
+
+      /* Knowledge test */
+      function shuffle(items) {
+        const array = [...items];
+        for (let index = array.length - 1; index > 0; index--) {
+          const randomIndex = Math.floor(Math.random() * (index + 1));
+          [array[index], array[randomIndex]] = [array[randomIndex], array[index]];
+        }
+        return array;
+      }
+      function startQuiz(count) {
+        state.quizLength = count;
+        state.quizQuestions = shuffle(challengeQuestions).slice(0, count);
+        state.quizIndex = 0;
+        state.quizSelected = null;
+        state.quizAnswered = false;
+        state.quizScore = 0;
+        $('quizIntro').hidden = true;
+        $('quizResult').hidden = true;
+        $('quizStage').hidden = false;
+        renderQuizQuestion();
+      }
+      function renderQuizQuestion() {
+        const item = state.quizQuestions[state.quizIndex];
+        state.quizSelected = null;
+        state.quizAnswered = false;
+        $('quizQuestionCount').textContent = `Question ${state.quizIndex + 1} of ${state.quizLength}`;
+        $('quizQuestion').textContent = item.q;
+        $('quizAnswers').replaceChildren();
+        $('quizFeedback').textContent = 'Choose one answer to reveal the explanation.';
+        $('quizNext').disabled = true;
+        $('quizNext').textContent = 'Check answer';
+        const progress = Math.round(state.quizIndex / state.quizLength * 100);
+        $('quizProgressFill').style.width = `${progress}%`;
+        $('quizProgressText').textContent = `${progress}%`;
+        item.options.forEach((option, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'choice-btn';
+          const letter = document.createElement('span');
+          letter.className = 'choice-letter';
+          letter.textContent = String.fromCharCode(65 + index);
+          const text = document.createElement('span');
+          text.textContent = option;
+          button.append(letter, text);
+          button.addEventListener('click', () => {
+            if (state.quizAnswered) return;
+            state.quizSelected = index;
+            $('quizAnswers').querySelectorAll('button').forEach((el) => el.classList.toggle('selected', el === button));
+            $('quizNext').disabled = false;
+          });
+          $('quizAnswers').appendChild(button);
+        });
+      }
+      function completeQuiz() {
+        $('quizStage').hidden = true;
+        $('quizResult').hidden = false;
+        $('quizScore').textContent = `${state.quizScore}/${state.quizLength}`;
+        const percent = Math.round(state.quizScore / state.quizLength * 100);
+        const message = percent >= 80
+          ? 'Strong work. You demonstrated a good grasp of the topics covered. Keep checking primary sources and revisiting areas that change over time.'
+          : percent >= 50
+            ? 'Good progress. Review the explanations and revisit the Academy modules for the topics you found more challenging.'
+            : 'This is a useful starting point. Review the explanations, explore the relevant Academy lessons and try the test again when you are ready.';
+        $('quizResultText').textContent = `${percent}% correct. ${message} Your score is a learning aid, not a professional qualification.`;
+        $('quizProgressFill').style.width = '100%';
+        $('quizProgressText').textContent = '100%';
+      }
+      document.querySelectorAll('.start-quiz').forEach((button) => button.addEventListener('click', () => startQuiz(Number(button.dataset.count))));
+      $('quizNext').addEventListener('click', () => {
+        if (state.quizSelected === null) return;
+        const item = state.quizQuestions[state.quizIndex];
+        if (!state.quizAnswered) {
+          state.quizAnswered = true;
+          const correct = state.quizSelected === item.correct;
+          if (correct) state.quizScore++;
+          $('quizAnswers').querySelectorAll('button').forEach((button, index) => {
+            button.disabled = true;
+            if (index === item.correct) button.classList.add('correct');
+            if (index === state.quizSelected && !correct) button.classList.add('incorrect');
+          });
+          if (!state.quizRewards.has(item.id)) {
+            state.quizRewards.add(item.id);
+            saveState();
+            awardXP(correct ? 5 : 2, correct ? 'Correct knowledge test answer' : 'Knowledge test completed');
+          }
+          $('quizFeedback').textContent = `${correct ? 'Correct. ' : 'Good attempt. '}${item.why}`;
+          $('quizNext').textContent = state.quizIndex === state.quizLength - 1 ? 'See your result' : 'Next question';
+          const progress = Math.round((state.quizIndex + 1) / state.quizLength * 100);
+          $('quizProgressFill').style.width = `${progress}%`;
+          $('quizProgressText').textContent = `${progress}%`;
+          return;
+        }
+        if (state.quizIndex < state.quizLength - 1) {
+          state.quizIndex++;
+          renderQuizQuestion();
+        } else {
+          completeQuiz();
+        }
+      });
+      $('quizAgain').addEventListener('click', () => {
+        $('quizResult').hidden = true;
+        $('quizIntro').hidden = false;
+      });
+      $('shareResult').addEventListener('click', async () => {
+        const text = `I completed the ALTERRA Digital Knowledge Test and scored ${state.quizScore}/${state.quizLength}. Explore the learning resources at ALTERRA Digital.`;
+        try {
+          if (navigator.share) {
+            await navigator.share({ title: 'My ALTERRA Digital knowledge test result', text });
+          } else if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            showToast('Result copied. You can share it anywhere.');
+          } else {
+            showToast('Sharing is not available in this browser.');
+          }
+        } catch (error) {
+          if (error && error.name !== 'AbortError') showToast('The result could not be shared from this browser.');
+        }
+      });
+
+      /* Practical scenarios */
+      function awardScenario(id, amount, label) {
+        if (state.scenarioRewards.has(id)) return;
+        state.scenarioRewards.add(id);
+        saveState();
+        awardXP(amount, label);
+      }
+      function restoreScenarioChoices() {
+        if (state.securityChoice !== null) {
+          $('securityOptions').querySelectorAll('button').forEach((button) => {
+            button.disabled = true;
+            if (button.dataset.security === state.securityChoice) button.classList.add(state.securityChoice === '1' ? 'correct' : 'incorrect');
+          });
+          $('securityResult').textContent = state.securityChoice === '1'
+            ? 'Correct. A recovery phrase should never be disclosed. Do not use the message link; verify independently through a trusted channel.'
+            : 'This is unsafe. A recovery phrase can give someone control of a wallet. Do not follow the link or reply with credentials. Verify independently through a known official channel.';
+        }
+        if (state.walletChoice !== null) {
+          $('walletOptions').querySelectorAll('button').forEach((button) => {
+            button.disabled = true;
+            if (button.dataset.wallet === state.walletChoice) button.classList.add('selected');
+          });
+          $('walletResult').textContent = state.walletChoice === 'self'
+            ? 'Self-custody means you manage the keys and recovery process. This provides direct control but makes secure backups, device protection and recovery planning your responsibility.'
+            : 'Third-party custody means a provider manages key infrastructure for you. Consider provider security, operational resilience, access terms, withdrawal processes and what happens if the provider fails.';
+        }
+        if (state.liquidityChoice !== null) {
+          $('liquidityOptions').querySelectorAll('button').forEach((button) => {
+            button.disabled = true;
+            if (button.dataset.liquidity === state.liquidityChoice) button.classList.add(state.liquidityChoice === 'thin' ? 'correct' : 'incorrect');
+          });
+          $('liquidityResult').textContent = state.liquidityChoice === 'thin'
+            ? 'Correct. A thinner market has less order depth near the quoted price, so a larger order may have greater price impact.'
+            : 'A deeper market generally has more orders near the quoted price. A thin market is usually more sensitive to a larger order because less liquidity is available at nearby prices.';
+        }
+      }
+      $('securityOptions').querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
+        if (state.securityChoice !== null) return;
+        const choice = button.dataset.security;
+        state.securityChoice = choice;
+        $('securityOptions').querySelectorAll('button').forEach((item) => { item.disabled = true; item.classList.remove('selected'); });
+        button.classList.add(choice === '1' ? 'correct' : 'incorrect');
+        $('securityResult').textContent = choice === '1'
+          ? 'Correct. A recovery phrase should never be disclosed. Do not use the message link; verify independently through a trusted channel. This message combines urgency, impersonation and a request for secret credentials.'
+          : 'This is unsafe. A recovery phrase can give someone control of a wallet. Do not follow the link, reply with credentials or rely on the sender’s claims. Verify independently through a known official channel.';
+        saveState();
+        awardScenario('security', choice === '1' ? 8 : 4, 'Security scenario completed');
+      }));
+      $('walletOptions').querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
+        if (state.walletChoice !== null) return;
+        const choice = button.dataset.wallet;
+        state.walletChoice = choice;
+        $('walletOptions').querySelectorAll('button').forEach((item) => { item.disabled = true; item.classList.remove('selected'); });
+        button.classList.add('selected');
+        $('walletResult').textContent = choice === 'self'
+          ? 'Self-custody means you manage the keys and recovery process. This provides direct control but makes secure backups, device protection and recovery planning your responsibility.'
+          : 'Third-party custody means a provider manages key infrastructure for you. Consider provider security, operational resilience, access terms, withdrawal processes and what happens if the provider fails.';
+        saveState();
+        awardScenario('wallet', 4, 'Wallet decision explored');
+      }));
+      $('liquidityOptions').querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
+        if (state.liquidityChoice !== null) return;
+        const choice = button.dataset.liquidity;
+        state.liquidityChoice = choice;
+        $('liquidityOptions').querySelectorAll('button').forEach((item) => { item.disabled = true; item.classList.remove('selected'); });
+        button.classList.add(choice === 'thin' ? 'correct' : 'incorrect');
+        $('liquidityResult').textContent = choice === 'thin'
+          ? 'Correct. A thinner market has less order depth near the quoted price, so a larger order may have greater price impact. Actual outcomes depend on the order book and market conditions.'
+          : 'A deeper market generally has more orders near the quoted price. A thin market is usually more sensitive to a larger order because less liquidity is available at nearby prices.';
+        saveState();
+        awardScenario('liquidity', choice === 'thin' ? 6 : 3, 'Liquidity scenario completed');
+      }));
+
+      /* Illustrative market-movement calculator */
+      const formatCurrency = (value) => new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD', maximumFractionDigits: 0 }).format(value);
+      function updateMarketScenario() {
+        const raw = Number($('sampleAmount').value);
+        const principal = Number.isFinite(raw) ? Math.min(100000000, Math.max(0, raw)) : 0;
+        const movement = Number($('marketMove').value);
+        const outcome = principal * (1 + movement / 100);
+        const change = outcome - principal;
+        $('marketMoveLabel').textContent = `${movement > 0 ? '+' : ''}${movement}%`;
+        $('sampleOutcome').textContent = formatCurrency(outcome);
+        $('sampleChange').textContent = `A hypothetical ${change >= 0 ? 'increase' : 'decrease'} of ${formatCurrency(Math.abs(change))}.`;
+      }
+      ['sampleAmount', 'marketMove'].forEach((id) => $(id).addEventListener('input', updateMarketScenario));
+      updateMarketScenario();
+
+      /* Searchable glossary */
+      const glossarySearch = $('glossarySearch');
+      const termCards = [...document.querySelectorAll('.term-card')];
+      function filterGlossary() {
+        const query = glossarySearch.value.trim().toLowerCase();
+        let visible = 0;
+        termCards.forEach((card) => {
+          const haystack = `${card.dataset.term} ${card.textContent}`.toLowerCase();
+          const match = !query || haystack.includes(query);
+          card.hidden = !match;
+          if (match) visible++;
+        });
+        $('glossaryCount').textContent = `${visible} ${visible === 1 ? 'term' : 'terms'}`;
+        $('glossaryEmpty').hidden = visible !== 0;
+      }
+      glossarySearch.addEventListener('input', filterGlossary);
+
+      /* Reset saved learning progress */
+      $('resetProgress').addEventListener('click', () => {
+        const confirmed = window.confirm('Reset all ALTERRA learning XP, completed lessons and saved activity in this browser?');
+        if (!confirmed) return;
+        try { localStorage.removeItem(STORAGE_KEY); } catch (error) { /* Continue with an in-memory reset. */ }
+        location.reload();
+      });
+
+      restoreHeroQuestion();
+      restoreScenarioChoices();
+      updateProgress();
+      $('year').textContent = new Date().getFullYear();
+
+      /* Progressive reveal animation. */
+      const revealElements = [...document.querySelectorAll('.reveal')];
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        }), { threshold: .06 });
+        revealElements.forEach((element) => observer.observe(element));
+        document.documentElement.classList.add('js-ready');
+        window.setTimeout(() => {
+          revealElements.forEach((element) => {
+            if (element.classList.contains('visible')) return;
+            const rect = element.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 1.15 && rect.bottom > 0) element.classList.add('visible');
+          });
+        }, 1200);
+      } else {
+        revealElements.forEach((element) => element.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
