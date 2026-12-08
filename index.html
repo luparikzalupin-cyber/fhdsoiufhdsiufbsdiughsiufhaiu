@@ -1605,6 +1605,7 @@ Everything changed the day I stopped guessing and built a strict, repeatable sys
 
       function showToast(message) {
         const toast = $('toast');
+        if (!toast) return;
         toast.textContent = message;
         toast.classList.add('show');
         window.clearTimeout(state.toastTimer);
@@ -1613,6 +1614,7 @@ Everything changed the day I stopped guessing and built a strict, repeatable sys
 
       function pulseXP() {
         const medallion = $('xpMedallion');
+        if (!medallion) return;
         medallion.classList.remove('pulse');
         void medallion.offsetWidth;
         medallion.classList.add('pulse');
@@ -1730,23 +1732,23 @@ Everything changed the day I stopped guessing and built a strict, repeatable sys
       ];
 
       function updateProgress() {
-        $('navXp').textContent = state.xp;
-        $('xpMedallion').textContent = state.xp;
+        if ($('navXp')) $('navXp').textContent = state.xp;
+        if ($('xpMedallion')) $('xpMedallion').textContent = state.xp;
         const completed = state.completedLessons.size;
         const nextLesson = modules.find((module) => !state.completedLessons.has(module.id));
-        $('completedCount').textContent = `${completed} of 6 lessons completed`;
-        $('routeProgress').setAttribute('aria-valuenow', String(completed));
-        $('routeProgressFill').style.width = `${completed / modules.length * 100}%`;
+        if ($('completedCount')) $('completedCount').textContent = `${completed} of 6 lessons completed`;
+        if ($('routeProgress')) $('routeProgress').setAttribute('aria-valuenow', String(completed));
+        if ($('routeProgressFill')) $('routeProgressFill').style.width = `${completed / modules.length * 100}%`;
         if (!nextLesson) {
-          $('xpLevel').textContent = 'Digital Asset Explorer';
-          $('xpStatus').textContent = 'All six lessons are complete. Keep exploring and revisiting the knowledge tests.';
-          $('nextLessonText').textContent = 'All learning modules completed';
-          $('xpToNext').textContent = 'Learning route complete';
+          if ($('xpLevel')) $('xpLevel').textContent = 'Digital Asset Explorer';
+          if ($('xpStatus')) $('xpStatus').textContent = 'All six lessons are complete. Keep exploring and revisiting the knowledge tests.';
+          if ($('nextLessonText')) $('nextLessonText').textContent = 'All learning modules completed';
+          if ($('xpToNext')) $('xpToNext').textContent = 'Learning route complete';
         } else {
-          $('xpLevel').textContent = state.xp >= 34 ? 'Knowledge Navigator' : state.xp >= 10 ? 'Curious Researcher' : 'Curious Explorer';
-          $('xpStatus').textContent = completed ? `${completed} lesson${completed === 1 ? '' : 's'} completed. Choose the next topic or revisit any lesson.` : 'All six modules are open. Start anywhere and build your knowledge at your own pace.';
-          $('nextLessonText').textContent = `Next suggested lesson: ${nextLesson.title}`;
-          $('xpToNext').textContent = 'Available now';
+          if ($('xpLevel')) $('xpLevel').textContent = state.xp >= 34 ? 'Knowledge Navigator' : state.xp >= 10 ? 'Curious Researcher' : 'Curious Explorer';
+          if ($('xpStatus')) $('xpStatus').textContent = completed ? `${completed} lesson${completed === 1 ? '' : 's'} completed. Choose the next topic or revisit any lesson.` : 'All six modules are open. Start anywhere and build your knowledge at your own pace.';
+          if ($('nextLessonText')) $('nextLessonText').textContent = `Next suggested lesson: ${nextLesson.title}`;
+          if ($('xpToNext')) $('xpToNext').textContent = 'Available now';
         }
         modules.forEach((module) => {
           const card = document.querySelector(`[data-module="${module.id}"]`);
@@ -1763,8 +1765,8 @@ Everything changed the day I stopped guessing and built a strict, repeatable sys
         const total = 1 + modules.length + challengeQuestions.length + 3;
         const finished = (state.heroAnswered ? 1 : 0) + completed + state.quizRewards.size + state.scenarioRewards.size;
         const percent = Math.min(100, Math.round(finished / total * 100));
-        $('globalProgressFill').style.width = `${percent}%`;
-        $('globalProgress').setAttribute('aria-valuenow', String(percent));
+        if ($('globalProgressFill')) $('globalProgressFill').style.width = `${percent}%`;
+        if ($('globalProgress')) $('globalProgress').setAttribute('aria-valuenow', String(percent));
       }
 
       function awardXP(amount, reason) {
@@ -1772,158 +1774,201 @@ Everything changed the day I stopped guessing and built a strict, repeatable sys
         saveState();
         updateProgress();
         const medallion = $('xpMedallion');
-        medallion.classList.remove('pulse');
-        void medallion.offsetWidth;
-        medallion.classList.add('pulse');
-        window.setTimeout(() => medallion.classList.remove('pulse'), 360);
+        if (medallion) {
+          medallion.classList.remove('pulse');
+          void medallion.offsetWidth;
+          medallion.classList.add('pulse');
+          window.setTimeout(() => medallion.classList.remove('pulse'), 360);
+        }
         showToast(`+${amount} XP · ${reason}`);
       }
 
       /* Mobile navigation */
       const navLinks = $('navLinks');
       const menuToggle = $('menuToggle');
-      menuToggle.addEventListener('click', () => {
-        const isOpen = navLinks.classList.toggle('open');
-        document.body.classList.toggle('menu-open', isOpen);
-        menuToggle.setAttribute('aria-expanded', String(isOpen));
-        menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
-        menuToggle.textContent = isOpen ? '×' : '☰';
-      });
-      navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        document.body.classList.remove('menu-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Open navigation');
-        menuToggle.textContent = '☰';
-      }));
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+          const isOpen = navLinks.classList.toggle('open');
+          document.body.classList.toggle('menu-open', isOpen);
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+          menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+          menuToggle.textContent = isOpen ? '×' : '☰';
+        });
+        navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+          document.body.classList.remove('menu-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-label', 'Open navigation');
+          menuToggle.textContent = '☰';
+        }));
+      }
 
       /* Hero question */
       function restoreHeroQuestion() {
         if (!state.heroAnswered) return;
-        $('heroAnswers').querySelectorAll('button').forEach((button, index) => {
+        const heroAnswers = $('heroAnswers');
+        if (!heroAnswers) return;
+        heroAnswers.querySelectorAll('button').forEach((button, index) => {
           button.disabled = true;
           if (index === state.heroChoice) button.classList.add('selected');
           if (index === 3) button.classList.add('correct');
           if (index === state.heroChoice && state.heroChoice !== 3) button.classList.add('incorrect');
         });
         const correct = state.heroChoice === 3;
-        $('heroFeedback').innerHTML = correct
-          ? '<strong>That’s right.</strong> Technology, utility, supply and demand, liquidity, trust, adoption and expectations can all influence how a market values a digital asset.'
-          : '<strong>Good first step.</strong> The best answer is “all of these factors”. Market value can reflect technology and utility, supply and demand, liquidity, trust, adoption and expectations.';
-        $('heroReward').textContent = 'Your first discovery is complete · Progress saved';
-        $('heroContinue').hidden = false;
-        $('heroContinue').disabled = false;
+        if ($('heroFeedback')) {
+          $('heroFeedback').innerHTML = correct
+            ? '<strong>That’s right.</strong> Technology, utility, supply and demand, liquidity, trust, adoption and expectations can all influence how a market values a digital asset.'
+            : '<strong>Good first step.</strong> The best answer is “all of these factors”. Market value can reflect technology and utility, supply and demand, liquidity, trust, adoption and expectations.';
+        }
+        if ($('heroReward')) $('heroReward').textContent = 'Your first discovery is complete · Progress saved';
+        if ($('heroContinue')) {
+          $('heroContinue').hidden = false;
+          $('heroContinue').disabled = false;
+        }
       }
-      $('heroAnswers').querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
-        if (state.heroAnswered) return;
-        const choice = Number(button.dataset.choice);
-        if (!Number.isInteger(choice) || choice < 0 || choice > 3) return;
-        state.heroAnswered = true;
-        state.heroChoice = choice;
-        $('heroAnswers').querySelectorAll('button').forEach((item, index) => {
-          item.disabled = true;
-          if (index === 3) item.classList.add('correct');
-          if (index === choice && choice !== 3) item.classList.add('incorrect');
+      
+      const heroAnswers = $('heroAnswers');
+      if (heroAnswers) {
+        heroAnswers.querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
+          if (state.heroAnswered) return;
+          const choice = Number(button.dataset.choice);
+          if (!Number.isInteger(choice) || choice < 0 || choice > 3) return;
+          state.heroAnswered = true;
+          state.heroChoice = choice;
+          heroAnswers.querySelectorAll('button').forEach((item, index) => {
+            item.disabled = true;
+            if (index === 3) item.classList.add('correct');
+            if (index === choice && choice !== 3) item.classList.add('incorrect');
+          });
+          const correct = choice === 3;
+          if ($('heroFeedback')) {
+            $('heroFeedback').innerHTML = correct
+              ? '<strong>That’s right.</strong> Technology, utility, supply and demand, liquidity, trust, adoption and expectations can all influence how a market values a digital asset.'
+              : '<strong>Good first step.</strong> The best answer is “all of these factors”. Market value can reflect technology and utility, supply and demand, liquidity, trust, adoption and expectations.';
+          }
+          if ($('heroReward')) $('heroReward').textContent = correct ? '+10 XP earned · Your learning path is ready' : '+5 XP earned · Your learning path is ready';
+          if ($('heroContinue')) $('heroContinue').hidden = false;
+          saveState();
+          awardXP(correct ? 10 : 5, 'First discovery completed');
+        }));
+      }
+      
+      if ($('heroContinue')) {
+        $('heroContinue').addEventListener('click', () => {
+          if ($('academy')) $('academy').scrollIntoView({ behavior: 'smooth' });
         });
-        const correct = choice === 3;
-        $('heroFeedback').innerHTML = correct
-          ? '<strong>That’s right.</strong> Technology, utility, supply and demand, liquidity, trust, adoption and expectations can all influence how a market values a digital asset.'
-          : '<strong>Good first step.</strong> The best answer is “all of these factors”. Market value can reflect technology and utility, supply and demand, liquidity, trust, adoption and expectations.';
-        $('heroReward').textContent = correct ? '+10 XP earned · Your learning path is ready' : '+5 XP earned · Your learning path is ready';
-        $('heroContinue').hidden = false;
-        saveState();
-        awardXP(correct ? 10 : 5, 'First discovery completed');
-      }));
-      $('heroContinue').addEventListener('click', () => $('academy').scrollIntoView({ behavior: 'smooth' }));
+      }
 
       /* Interactive lesson modules */
       const lessonDialog = $('lessonDialog');
       function openModule(moduleId) {
         const module = modules.find((item) => item.id === moduleId);
-        if (!module) return;
+        if (!module || !lessonDialog) return;
         state.currentLesson = module;
         state.lastModuleId = module.id;
         state.lessonAnswered = false;
         state.lessonCorrect = false;
         saveState();
         const alreadyDone = state.completedLessons.has(module.id);
-        $('lessonMeta').textContent = `${module.number} · ${module.duration.toUpperCase()}`;
-        $('lessonTitle').textContent = module.title;
+        if ($('lessonMeta')) $('lessonMeta').textContent = `${module.number} · ${module.duration.toUpperCase()}`;
+        if ($('lessonTitle')) $('lessonTitle').textContent = module.title;
         const content = $('lessonContent');
-        content.replaceChildren();
-        const intro = document.createElement('p');
-        intro.textContent = module.intro;
-        content.appendChild(intro);
-        module.sections.forEach(([heading, copy]) => {
-          const h3 = document.createElement('h3');
-          h3.textContent = heading;
-          const p = document.createElement('p');
-          p.textContent = copy;
-          content.append(h3, p);
-        });
-        const takeaway = document.createElement('div');
-        takeaway.className = 'takeaway';
-        const takeawayHeading = document.createElement('strong');
-        takeawayHeading.textContent = 'KEY TAKEAWAY';
-        const takeawayCopy = document.createElement('p');
-        takeawayCopy.textContent = module.takeaway;
-        takeaway.append(takeawayHeading, takeawayCopy);
-        content.appendChild(takeaway);
-        $('lessonQuestion').textContent = module.question;
-        $('lessonOptions').replaceChildren();
-        module.options.forEach((option, index) => {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.className = 'choice-btn';
-          const letter = document.createElement('span');
-          letter.className = 'choice-letter';
-          letter.textContent = String.fromCharCode(65 + index);
-          const label = document.createElement('span');
-          label.textContent = option;
-          button.append(letter, label);
-          button.addEventListener('click', () => {
-            if (state.lessonAnswered) return;
-            state.lessonAnswered = true;
-            const correct = index === module.correct;
-            state.lessonCorrect = correct;
-            $('lessonOptions').querySelectorAll('button').forEach((item, itemIndex) => {
-              item.disabled = true;
-              if (itemIndex === module.correct) item.classList.add('correct');
-              if (itemIndex === index && !correct) item.classList.add('incorrect');
-            });
-            $('lessonFeedback').textContent = `${correct ? 'Correct. ' : 'Not quite. '}${module.explanation}`;
-            $('completeLesson').disabled = alreadyDone;
-            $('completeLesson').textContent = alreadyDone ? 'Lesson already completed' : 'Complete lesson · Earn 8 XP';
+        if (content) {
+          content.replaceChildren();
+          const intro = document.createElement('p');
+          intro.textContent = module.intro;
+          content.appendChild(intro);
+          module.sections.forEach(([heading, copy]) => {
+            const h3 = document.createElement('h3');
+            h3.textContent = heading;
+            const p = document.createElement('p');
+            p.textContent = copy;
+            content.append(h3, p);
           });
-          $('lessonOptions').appendChild(button);
-        });
-        $('lessonFeedback').textContent = alreadyDone
-          ? 'You have completed this lesson. You can review the material and check your understanding again.'
-          : 'Choose an answer to check your understanding.';
-        $('completeLesson').disabled = true;
-        $('completeLesson').textContent = alreadyDone ? 'Lesson already completed' : 'Complete lesson · Earn 8 XP';
+          const takeaway = document.createElement('div');
+          takeaway.className = 'takeaway';
+          const takeawayHeading = document.createElement('strong');
+          takeawayHeading.textContent = 'KEY TAKEAWAY';
+          const takeawayCopy = document.createElement('p');
+          takeawayCopy.textContent = module.takeaway;
+          takeaway.append(takeawayHeading, takeawayCopy);
+          content.appendChild(takeaway);
+        }
+        
+        if ($('lessonQuestion')) $('lessonQuestion').textContent = module.question;
+        const lessonOptions = $('lessonOptions');
+        if (lessonOptions) {
+          lessonOptions.replaceChildren();
+          module.options.forEach((option, index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'choice-btn';
+            const letter = document.createElement('span');
+            letter.className = 'choice-letter';
+            letter.textContent = String.fromCharCode(65 + index);
+            const label = document.createElement('span');
+            label.textContent = option;
+            button.append(letter, label);
+            button.addEventListener('click', () => {
+              if (state.lessonAnswered) return;
+              state.lessonAnswered = true;
+              const correct = index === module.correct;
+              state.lessonCorrect = correct;
+              lessonOptions.querySelectorAll('button').forEach((item, itemIndex) => {
+                item.disabled = true;
+                if (itemIndex === module.correct) item.classList.add('correct');
+                if (itemIndex === index && !correct) item.classList.add('incorrect');
+              });
+              if ($('lessonFeedback')) $('lessonFeedback').textContent = `${correct ? 'Correct. ' : 'Not quite. '}${module.explanation}`;
+              if ($('completeLesson')) {
+                $('completeLesson').disabled = alreadyDone;
+                $('completeLesson').textContent = alreadyDone ? 'Lesson already completed' : 'Complete lesson · Earn 8 XP';
+              }
+            });
+            lessonOptions.appendChild(button);
+          });
+        }
+        
+        if ($('lessonFeedback')) {
+          $('lessonFeedback').textContent = alreadyDone
+            ? 'You have completed this lesson. You can review the material and check your understanding again.'
+            : 'Choose an answer to check your understanding.';
+        }
+        if ($('completeLesson')) {
+          $('completeLesson').disabled = true;
+          $('completeLesson').textContent = alreadyDone ? 'Lesson already completed' : 'Complete lesson · Earn 8 XP';
+        }
+        
         if (typeof lessonDialog.showModal === 'function') lessonDialog.showModal();
         else lessonDialog.setAttribute('open', '');
       }
+      
       document.querySelectorAll('.module-open').forEach((button) => button.addEventListener('click', () => {
         const card = button.closest('.module-card');
         openModule(card ? card.dataset.module : '');
       }));
-      $('modalClose').addEventListener('click', () => lessonDialog.close());
-      $('modalCloseSecondary').addEventListener('click', () => lessonDialog.close());
-      lessonDialog.addEventListener('click', (event) => {
-        if (event.target === lessonDialog) lessonDialog.close();
-      });
-      $('completeLesson').addEventListener('click', () => {
-        const module = state.currentLesson;
-        if (!module || !state.lessonAnswered || state.completedLessons.has(module.id)) return;
-        state.completedLessons.add(module.id);
-        saveState();
-        awardXP(8, `${module.title} completed`);
-        $('completeLesson').textContent = 'Completed ✓';
-        $('completeLesson').disabled = true;
-        if (state.lessonCorrect) $('lessonFeedback').textContent += ' You also answered the knowledge check correctly.';
-      });
+      
+      if ($('modalClose')) $('modalClose').addEventListener('click', () => { if(lessonDialog) lessonDialog.close(); });
+      if ($('modalCloseSecondary')) $('modalCloseSecondary').addEventListener('click', () => { if(lessonDialog) lessonDialog.close(); });
+      
+      if (lessonDialog) {
+        lessonDialog.addEventListener('click', (event) => {
+          if (event.target === lessonDialog) lessonDialog.close();
+        });
+      }
+      
+      if ($('completeLesson')) {
+        $('completeLesson').addEventListener('click', () => {
+          const module = state.currentLesson;
+          if (!module || !state.lessonAnswered || state.completedLessons.has(module.id)) return;
+          state.completedLessons.add(module.id);
+          saveState();
+          awardXP(8, `${module.title} completed`);
+          $('completeLesson').textContent = 'Completed ✓';
+          $('completeLesson').disabled = true;
+          if (state.lessonCorrect && $('lessonFeedback')) $('lessonFeedback').textContent += ' You also answered the knowledge check correctly.';
+        });
+      }
 
       /* Knowledge test */
       function shuffle(items) {
@@ -1934,6 +1979,7 @@ Everything changed the day I stopped guessing and built a strict, repeatable sys
         }
         return array;
       }
+      
       function startQuiz(count) {
         state.quizLength = count;
         state.quizQuestions = shuffle(challengeQuestions).slice(0, count);
@@ -1941,108 +1987,131 @@ Everything changed the day I stopped guessing and built a strict, repeatable sys
         state.quizSelected = null;
         state.quizAnswered = false;
         state.quizScore = 0;
-        $('quizIntro').hidden = true;
-        $('quizResult').hidden = true;
-        $('quizStage').hidden = false;
+        if ($('quizIntro')) $('quizIntro').hidden = true;
+        if ($('quizResult')) $('quizResult').hidden = true;
+        if ($('quizStage')) $('quizStage').hidden = false;
         renderQuizQuestion();
       }
+      
       function renderQuizQuestion() {
         const item = state.quizQuestions[state.quizIndex];
         state.quizSelected = null;
         state.quizAnswered = false;
-        $('quizQuestionCount').textContent = `Question ${state.quizIndex + 1} of ${state.quizLength}`;
-        $('quizQuestion').textContent = item.q;
-        $('quizAnswers').replaceChildren();
-        $('quizFeedback').textContent = 'Choose one answer to reveal the explanation.';
-        $('quizNext').disabled = true;
-        $('quizNext').textContent = 'Check answer';
-        const progress = Math.round(state.quizIndex / state.quizLength * 100);
-        $('quizProgressFill').style.width = `${progress}%`;
-        $('quizProgressText').textContent = `${progress}%`;
-        item.options.forEach((option, index) => {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.className = 'choice-btn';
-          const letter = document.createElement('span');
-          letter.className = 'choice-letter';
-          letter.textContent = String.fromCharCode(65 + index);
-          const text = document.createElement('span');
-          text.textContent = option;
-          button.append(letter, text);
-          button.addEventListener('click', () => {
-            if (state.quizAnswered) return;
-            state.quizSelected = index;
-            $('quizAnswers').querySelectorAll('button').forEach((el) => el.classList.toggle('selected', el === button));
-            $('quizNext').disabled = false;
+        if ($('quizQuestionCount')) $('quizQuestionCount').textContent = `Question ${state.quizIndex + 1} of ${state.quizLength}`;
+        if ($('quizQuestion')) $('quizQuestion').textContent = item.q;
+        
+        const quizAnswers = $('quizAnswers');
+        if (quizAnswers) {
+          quizAnswers.replaceChildren();
+          item.options.forEach((option, index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'choice-btn';
+            const letter = document.createElement('span');
+            letter.className = 'choice-letter';
+            letter.textContent = String.fromCharCode(65 + index);
+            const text = document.createElement('span');
+            text.textContent = option;
+            button.append(letter, text);
+            button.addEventListener('click', () => {
+              if (state.quizAnswered) return;
+              state.quizSelected = index;
+              quizAnswers.querySelectorAll('button').forEach((el) => el.classList.toggle('selected', el === button));
+              if ($('quizNext')) $('quizNext').disabled = false;
+            });
+            quizAnswers.appendChild(button);
           });
-          $('quizAnswers').appendChild(button);
-        });
+        }
+        
+        if ($('quizFeedback')) $('quizFeedback').textContent = 'Choose one answer to reveal the explanation.';
+        if ($('quizNext')) {
+          $('quizNext').disabled = true;
+          $('quizNext').textContent = 'Check answer';
+        }
+        
+        const progress = Math.round(state.quizIndex / state.quizLength * 100);
+        if ($('quizProgressFill')) $('quizProgressFill').style.width = `${progress}%`;
+        if ($('quizProgressText')) $('quizProgressText').textContent = `${progress}%`;
       }
+      
       function completeQuiz() {
-        $('quizStage').hidden = true;
-        $('quizResult').hidden = false;
-        $('quizScore').textContent = `${state.quizScore}/${state.quizLength}`;
+        if ($('quizStage')) $('quizStage').hidden = true;
+        if ($('quizResult')) $('quizResult').hidden = false;
+        if ($('quizScore')) $('quizScore').textContent = `${state.quizScore}/${state.quizLength}`;
         const percent = Math.round(state.quizScore / state.quizLength * 100);
         const message = percent >= 80
           ? 'Strong work. You demonstrated a good grasp of the topics covered. Keep checking primary sources and revisiting areas that change over time.'
           : percent >= 50
             ? 'Good progress. Review the explanations and revisit the Academy modules for the topics you found more challenging.'
             : 'This is a useful starting point. Review the explanations, explore the relevant Academy lessons and try the test again when you are ready.';
-        $('quizResultText').textContent = `${percent}% correct. ${message} Your score is a learning aid, not a professional qualification.`;
-        $('quizProgressFill').style.width = '100%';
-        $('quizProgressText').textContent = '100%';
+        if ($('quizResultText')) $('quizResultText').textContent = `${percent}% correct. ${message} Your score is a learning aid, not a professional qualification.`;
+        if ($('quizProgressFill')) $('quizProgressFill').style.width = '100%';
+        if ($('quizProgressText')) $('quizProgressText').textContent = '100%';
       }
+      
       document.querySelectorAll('.start-quiz').forEach((button) => button.addEventListener('click', () => startQuiz(Number(button.dataset.count))));
-      $('quizNext').addEventListener('click', () => {
-        if (state.quizSelected === null) return;
-        const item = state.quizQuestions[state.quizIndex];
-        if (!state.quizAnswered) {
-          state.quizAnswered = true;
-          const correct = state.quizSelected === item.correct;
-          if (correct) state.quizScore++;
-          $('quizAnswers').querySelectorAll('button').forEach((button, index) => {
-            button.disabled = true;
-            if (index === item.correct) button.classList.add('correct');
-            if (index === state.quizSelected && !correct) button.classList.add('incorrect');
-          });
-          if (!state.quizRewards.has(item.id)) {
-            state.quizRewards.add(item.id);
-            saveState();
-            awardXP(correct ? 5 : 2, correct ? 'Correct knowledge test answer' : 'Knowledge test completed');
+      
+      if ($('quizNext')) {
+        $('quizNext').addEventListener('click', () => {
+          if (state.quizSelected === null) return;
+          const item = state.quizQuestions[state.quizIndex];
+          if (!state.quizAnswered) {
+            state.quizAnswered = true;
+            const correct = state.quizSelected === item.correct;
+            if (correct) state.quizScore++;
+            const quizAnswers = $('quizAnswers');
+            if (quizAnswers) {
+              quizAnswers.querySelectorAll('button').forEach((button, index) => {
+                button.disabled = true;
+                if (index === item.correct) button.classList.add('correct');
+                if (index === state.quizSelected && !correct) button.classList.add('incorrect');
+              });
+            }
+            if (!state.quizRewards.has(item.id)) {
+              state.quizRewards.add(item.id);
+              saveState();
+              awardXP(correct ? 5 : 2, correct ? 'Correct knowledge test answer' : 'Knowledge test completed');
+            }
+            if ($('quizFeedback')) $('quizFeedback').textContent = `${correct ? 'Correct. ' : 'Good attempt. '}${item.why}`;
+            if ($('quizNext')) $('quizNext').textContent = state.quizIndex === state.quizLength - 1 ? 'See your result' : 'Next question';
+            const progress = Math.round((state.quizIndex + 1) / state.quizLength * 100);
+            if ($('quizProgressFill')) $('quizProgressFill').style.width = `${progress}%`;
+            if ($('quizProgressText')) $('quizProgressText').textContent = `${progress}%`;
+            return;
           }
-          $('quizFeedback').textContent = `${correct ? 'Correct. ' : 'Good attempt. '}${item.why}`;
-          $('quizNext').textContent = state.quizIndex === state.quizLength - 1 ? 'See your result' : 'Next question';
-          const progress = Math.round((state.quizIndex + 1) / state.quizLength * 100);
-          $('quizProgressFill').style.width = `${progress}%`;
-          $('quizProgressText').textContent = `${progress}%`;
-          return;
-        }
-        if (state.quizIndex < state.quizLength - 1) {
-          state.quizIndex++;
-          renderQuizQuestion();
-        } else {
-          completeQuiz();
-        }
-      });
-      $('quizAgain').addEventListener('click', () => {
-        $('quizResult').hidden = true;
-        $('quizIntro').hidden = false;
-      });
-      $('shareResult').addEventListener('click', async () => {
-        const text = `I completed the ALTERRA Digital Knowledge Test and scored ${state.quizScore}/${state.quizLength}. Explore the learning resources at ALTERRA Digital.`;
-        try {
-          if (navigator.share) {
-            await navigator.share({ title: 'My ALTERRA Digital knowledge test result', text });
-          } else if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-            showToast('Result copied. You can share it anywhere.');
+          if (state.quizIndex < state.quizLength - 1) {
+            state.quizIndex++;
+            renderQuizQuestion();
           } else {
-            showToast('Sharing is not available in this browser.');
+            completeQuiz();
           }
-        } catch (error) {
-          if (error && error.name !== 'AbortError') showToast('The result could not be shared from this browser.');
-        }
-      });
+        });
+      }
+      
+      if ($('quizAgain')) {
+        $('quizAgain').addEventListener('click', () => {
+          if ($('quizResult')) $('quizResult').hidden = true;
+          if ($('quizIntro')) $('quizIntro').hidden = false;
+        });
+      }
+      
+      if ($('shareResult')) {
+        $('shareResult').addEventListener('click', async () => {
+          const text = `I completed the ALTERRA Digital Knowledge Test and scored ${state.quizScore}/${state.quizLength}. Explore the learning resources at ALTERRA Digital.`;
+          try {
+            if (navigator.share) {
+              await navigator.share({ title: 'My ALTERRA Digital knowledge test result', text });
+            } else if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(text);
+              showToast('Result copied. You can share it anywhere.');
+            } else {
+              showToast('Sharing is not available in this browser.');
+            }
+          } catch (error) {
+            if (error && error.name !== 'AbortError') showToast('The result could not be shared from this browser.');
+          }
+        });
+      }
 
       /* Practical scenarios */
       function awardScenario(id, amount, label) {
@@ -2051,91 +2120,123 @@ Everything changed the day I stopped guessing and built a strict, repeatable sys
         saveState();
         awardXP(amount, label);
       }
+      
       function restoreScenarioChoices() {
         if (state.securityChoice !== null) {
-          $('securityOptions').querySelectorAll('button').forEach((button) => {
-            button.disabled = true;
-            if (button.dataset.security === state.securityChoice) button.classList.add(state.securityChoice === '1' ? 'correct' : 'incorrect');
-          });
-          $('securityResult').textContent = state.securityChoice === '1'
-            ? 'Correct. A recovery phrase should never be disclosed. Do not use the message link; verify independently through a trusted channel.'
-            : 'This is unsafe. A recovery phrase can give someone control of a wallet. Do not follow the link or reply with credentials. Verify independently through a known official channel.';
+          const secOpts = $('securityOptions');
+          if (secOpts) {
+            secOpts.querySelectorAll('button').forEach((button) => {
+              button.disabled = true;
+              if (button.dataset.security === state.securityChoice) button.classList.add(state.securityChoice === '1' ? 'correct' : 'incorrect');
+            });
+          }
+          if ($('securityResult')) {
+            $('securityResult').textContent = state.securityChoice === '1'
+              ? 'Correct. A recovery phrase should never be disclosed. Do not use the message link; verify independently through a trusted channel.'
+              : 'This is unsafe. A recovery phrase can give someone control of a wallet. Do not follow the link or reply with credentials. Verify independently through a known official channel.';
+          }
         }
         if (state.walletChoice !== null) {
-          $('walletOptions').querySelectorAll('button').forEach((button) => {
-            button.disabled = true;
-            if (button.dataset.wallet === state.walletChoice) button.classList.add('selected');
-          });
-          $('walletResult').textContent = state.walletChoice === 'self'
-            ? 'Self-custody means you manage the keys and recovery process. This provides direct control but makes secure backups, device protection and recovery planning your responsibility.'
-            : 'Third-party custody means a provider manages key infrastructure for you. Consider provider security, operational resilience, access terms, withdrawal processes and what happens if the provider fails.';
+          const walOpts = $('walletOptions');
+          if (walOpts) {
+            walOpts.querySelectorAll('button').forEach((button) => {
+              button.disabled = true;
+              if (button.dataset.wallet === state.walletChoice) button.classList.add('selected');
+            });
+          }
+          if ($('walletResult')) {
+            $('walletResult').textContent = state.walletChoice === 'self'
+              ? 'Self-custody means you manage the keys and recovery process. This provides direct control but makes secure backups, device protection and recovery planning your responsibility.'
+              : 'Third-party custody means a provider manages key infrastructure for you. Consider provider security, operational resilience, access terms, withdrawal processes and what happens if the provider fails.';
+          }
         }
         if (state.liquidityChoice !== null) {
-          $('liquidityOptions').querySelectorAll('button').forEach((button) => {
-            button.disabled = true;
-            if (button.dataset.liquidity === state.liquidityChoice) button.classList.add(state.liquidityChoice === 'thin' ? 'correct' : 'incorrect');
-          });
-          $('liquidityResult').textContent = state.liquidityChoice === 'thin'
-            ? 'Correct. A thinner market has less order depth near the quoted price, so a larger order may have greater price impact.'
-            : 'A deeper market generally has more orders near the quoted price. A thin market is usually more sensitive to a larger order because less liquidity is available at nearby prices.';
+          const liqOpts = $('liquidityOptions');
+          if (liqOpts) {
+            liqOpts.querySelectorAll('button').forEach((button) => {
+              button.disabled = true;
+              if (button.dataset.liquidity === state.liquidityChoice) button.classList.add(state.liquidityChoice === 'thin' ? 'correct' : 'incorrect');
+            });
+          }
+          if ($('liquidityResult')) {
+            $('liquidityResult').textContent = state.liquidityChoice === 'thin'
+              ? 'Correct. A thinner market has less order depth near the quoted price, so a larger order may have greater price impact.'
+              : 'A deeper market generally has more orders near the quoted price. A thin market is usually more sensitive to a larger order because less liquidity is available at nearby prices.';
+          }
         }
       }
-      $('securityOptions').querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
-        if (state.securityChoice !== null) return;
-        const choice = button.dataset.security;
-        state.securityChoice = choice;
-        $('securityOptions').querySelectorAll('button').forEach((item) => { item.disabled = true; item.classList.remove('selected'); });
-        button.classList.add(choice === '1' ? 'correct' : 'incorrect');
-        $('securityResult').textContent = choice === '1'
-          ? 'Correct. A recovery phrase should never be disclosed. Do not use the message link; verify independently through a trusted channel. This message combines urgency, impersonation and a request for secret credentials.'
-          : 'This is unsafe. A recovery phrase can give someone control of a wallet. Do not follow the link, reply with credentials or rely on the sender’s claims. Verify independently through a known official channel.';
-        saveState();
-        awardScenario('security', choice === '1' ? 8 : 4, 'Security scenario completed');
-      }));
-      $('walletOptions').querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
-        if (state.walletChoice !== null) return;
-        const choice = button.dataset.wallet;
-        state.walletChoice = choice;
-        $('walletOptions').querySelectorAll('button').forEach((item) => { item.disabled = true; item.classList.remove('selected'); });
-        button.classList.add('selected');
-        $('walletResult').textContent = choice === 'self'
-          ? 'Self-custody means you manage the keys and recovery process. This provides direct control but makes secure backups, device protection and recovery planning your responsibility.'
-          : 'Third-party custody means a provider manages key infrastructure for you. Consider provider security, operational resilience, access terms, withdrawal processes and what happens if the provider fails.';
-        saveState();
-        awardScenario('wallet', 4, 'Wallet decision explored');
-      }));
-      $('liquidityOptions').querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
-        if (state.liquidityChoice !== null) return;
-        const choice = button.dataset.liquidity;
-        state.liquidityChoice = choice;
-        $('liquidityOptions').querySelectorAll('button').forEach((item) => { item.disabled = true; item.classList.remove('selected'); });
-        button.classList.add(choice === 'thin' ? 'correct' : 'incorrect');
-        $('liquidityResult').textContent = choice === 'thin'
-          ? 'Correct. A thinner market has less order depth near the quoted price, so a larger order may have greater price impact. Actual outcomes depend on the order book and market conditions.'
-          : 'A deeper market generally has more orders near the quoted price. A thin market is usually more sensitive to a larger order because less liquidity is available at nearby prices.';
-        saveState();
-        awardScenario('liquidity', choice === 'thin' ? 6 : 3, 'Liquidity scenario completed');
-      }));
+      
+      if ($('securityOptions')) {
+        $('securityOptions').querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
+          if (state.securityChoice !== null) return;
+          const choice = button.dataset.security;
+          state.securityChoice = choice;
+          $('securityOptions').querySelectorAll('button').forEach((item) => { item.disabled = true; item.classList.remove('selected'); });
+          button.classList.add(choice === '1' ? 'correct' : 'incorrect');
+          if ($('securityResult')) {
+            $('securityResult').textContent = choice === '1'
+              ? 'Correct. A recovery phrase should never be disclosed. Do not use the message link; verify independently through a trusted channel. This message combines urgency, impersonation and a request for secret credentials.'
+              : 'This is unsafe. A recovery phrase can give someone control of a wallet. Do not follow the link, reply with credentials or rely on the sender’s claims. Verify independently through a known official channel.';
+          }
+          saveState();
+          awardScenario('security', choice === '1' ? 8 : 4, 'Security scenario completed');
+        }));
+      }
+      
+      if ($('walletOptions')) {
+        $('walletOptions').querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
+          if (state.walletChoice !== null) return;
+          const choice = button.dataset.wallet;
+          state.walletChoice = choice;
+          $('walletOptions').querySelectorAll('button').forEach((item) => { item.disabled = true; item.classList.remove('selected'); });
+          button.classList.add('selected');
+          if ($('walletResult')) {
+            $('walletResult').textContent = choice === 'self'
+              ? 'Self-custody means you manage the keys and recovery process. This provides direct control but makes secure backups, device protection and recovery planning your responsibility.'
+              : 'Third-party custody means a provider manages key infrastructure for you. Consider provider security, operational resilience, access terms, withdrawal processes and what happens if the provider fails.';
+          }
+          saveState();
+          awardScenario('wallet', 4, 'Wallet decision explored');
+        }));
+      }
+      
+      if ($('liquidityOptions')) {
+        $('liquidityOptions').querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
+          if (state.liquidityChoice !== null) return;
+          const choice = button.dataset.liquidity;
+          state.liquidityChoice = choice;
+          $('liquidityOptions').querySelectorAll('button').forEach((item) => { item.disabled = true; item.classList.remove('selected'); });
+          button.classList.add(choice === 'thin' ? 'correct' : 'incorrect');
+          if ($('liquidityResult')) {
+            $('liquidityResult').textContent = choice === 'thin'
+              ? 'Correct. A thinner market has less order depth near the quoted price, so a larger order may have greater price impact. Actual outcomes depend on the order book and market conditions.'
+              : 'A deeper market generally has more orders near the quoted price. A thin market is usually more sensitive to a larger order because less liquidity is available at nearby prices.';
+          }
+          saveState();
+          awardScenario('liquidity', choice === 'thin' ? 6 : 3, 'Liquidity scenario completed');
+        }));
+      }
 
       /* Illustrative market-movement calculator */
       const formatCurrency = (value) => new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD', maximumFractionDigits: 0 }).format(value);
       function updateMarketScenario() {
-        const raw = Number($('sampleAmount').value);
+        const raw = Number($('sampleAmount') ? $('sampleAmount').value : 0);
         const principal = Number.isFinite(raw) ? Math.min(100000000, Math.max(0, raw)) : 0;
-        const movement = Number($('marketMove').value);
+        const movement = Number($('marketMove') ? $('marketMove').value : 0);
         const outcome = principal * (1 + movement / 100);
         const change = outcome - principal;
-        $('marketMoveLabel').textContent = `${movement > 0 ? '+' : ''}${movement}%`;
-        $('sampleOutcome').textContent = formatCurrency(outcome);
-        $('sampleChange').textContent = `A hypothetical ${change >= 0 ? 'increase' : 'decrease'} of ${formatCurrency(Math.abs(change))}.`;
+        if ($('marketMoveLabel')) $('marketMoveLabel').textContent = `${movement > 0 ? '+' : ''}${movement}%`;
+        if ($('sampleOutcome')) $('sampleOutcome').textContent = formatCurrency(outcome);
+        if ($('sampleChange')) $('sampleChange').textContent = `A hypothetical ${change >= 0 ? 'increase' : 'decrease'} of ${formatCurrency(Math.abs(change))}.`;
       }
-      ['sampleAmount', 'marketMove'].forEach((id) => $(id).addEventListener('input', updateMarketScenario));
+      ['sampleAmount', 'marketMove'].forEach((id) => { if ($(id)) $(id).addEventListener('input', updateMarketScenario); });
       updateMarketScenario();
 
       /* Searchable glossary */
       const glossarySearch = $('glossarySearch');
       const termCards = [...document.querySelectorAll('.term-card')];
       function filterGlossary() {
+        if (!glossarySearch) return;
         const query = glossarySearch.value.trim().toLowerCase();
         let visible = 0;
         termCards.forEach((card) => {
@@ -2144,23 +2245,25 @@ Everything changed the day I stopped guessing and built a strict, repeatable sys
           card.hidden = !match;
           if (match) visible++;
         });
-        $('glossaryCount').textContent = `${visible} ${visible === 1 ? 'term' : 'terms'}`;
-        $('glossaryEmpty').hidden = visible !== 0;
+        if ($('glossaryCount')) $('glossaryCount').textContent = `${visible} ${visible === 1 ? 'term' : 'terms'}`;
+        if ($('glossaryEmpty')) $('glossaryEmpty').hidden = visible !== 0;
       }
-      glossarySearch.addEventListener('input', filterGlossary);
+      if (glossarySearch) glossarySearch.addEventListener('input', filterGlossary);
 
       /* Reset saved learning progress */
-      $('resetProgress').addEventListener('click', () => {
-        const confirmed = window.confirm('Reset all ALTERRA learning XP, completed lessons and saved activity in this browser?');
-        if (!confirmed) return;
-        try { localStorage.removeItem(STORAGE_KEY); } catch (error) { /* Continue with an in-memory reset. */ }
-        location.reload();
-      });
+      if ($('resetProgress')) {
+        $('resetProgress').addEventListener('click', () => {
+          const confirmed = window.confirm('Reset all ALTERRA learning XP, completed lessons and saved activity in this browser?');
+          if (!confirmed) return;
+          try { localStorage.removeItem(STORAGE_KEY); } catch (error) { /* Continue with an in-memory reset. */ }
+          location.reload();
+        });
+      }
 
       restoreHeroQuestion();
       restoreScenarioChoices();
       updateProgress();
-      $('year').textContent = new Date().getFullYear();
+      if ($('year')) $('year').textContent = new Date().getFullYear();
 
       /* Progressive reveal animation. */
       const revealElements = [...document.querySelectorAll('.reveal')];
